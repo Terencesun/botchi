@@ -1,0 +1,96 @@
+{
+  "name": "bot-avatar",
+  "version": "0.1.0",
+  "description": "Deterministic 2D bot avatars from any string. Zero dependencies, SSR-safe SVG plus an animated <bot-avatar> web component.",
+  "keywords": [
+    "avatar",
+    "bot",
+    "identicon",
+    "svg",
+    "web-component",
+    "custom-element",
+    "deterministic",
+    "profile-picture",
+    "zero-dependency",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "Terencesun",
+  "homepage": "https://terencesun.github.io/bot-avatar/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Terencesun/bot-avatar.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Terencesun/bot-avatar/issues"
+  },
+  "type": "module",
+  "sideEffects": [
+    "./dist/element.js",
+    "./dist/element.cjs"
+  ],
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./element": {
+      "import": {
+        "types": "./dist/element.d.ts",
+        "default": "./dist/element.js"
+      },
+      "require": {
+        "types": "./dist/element.d.cts",
+        "default": "./dist/element.cjs"
+      }
+    }
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "packageManager": "pnpm@12.6.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsup",
+    "build:playground": "vite build",
+    "build:playground:pages": "vite build --base=/bot-avatar/",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "shots": "tsx scripts/screenshots.ts",
+    "prepublishOnly": "pnpm build && pnpm test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@types/node": "^26.6.11",
+    "@types/pngjs": "^6.0.5",
+    "gifenc": "^1.0.3",
+    "happy-dom": "^21.0.4",
+    "playwright": "^1.65.2",
+    "pngjs": "^7.0.0",
+    "tsup": "^9.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

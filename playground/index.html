@@ -1,0 +1,599 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>bot-avatar · Playground</title>
+<meta name="description" content="Deterministic 2D bot avatars from any string. Type a seed, tweak every parameter, export SVG or PNG." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='38' fill='%237b8cff'/%3E%3Crect x='34' y='40' width='9' height='22' rx='4.5' fill='%230b0b10'/%3E%3Crect x='57' y='40' width='9' height='22' rx='4.5' fill='%230b0b10'/%3E%3C/svg%3E" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { min-height: 100%; }
+  body {
+    margin: 0;
+    padding: 26px 20px 56px;
+    background:
+      radial-gradient(900px 560px at 18% -6%, #151726 0%, rgba(6, 6, 10, 0) 62%),
+      radial-gradient(700px 480px at 92% 8%, #121820 0%, rgba(6, 6, 10, 0) 58%),
+      #060609;
+    color: #eceef2;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app {
+    width: min(96vw, 1000px);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* ---------- 顶部 ---------- */
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    padding: 2px 4px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .brand p {
+    margin: 4px 0 0;
+    font-size: 11.5px;
+    color: #6b6e7c;
+  }
+
+  .seedbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 260px;
+    max-width: 460px;
+    height: 41px;
+    padding: 4px 4px 4px 12px;
+    border-radius: 12px;
+    background: #0d0d12;
+    border: 1px solid #22222b;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .seedbox:focus-within {
+    border-color: #3c3c4c;
+    box-shadow: 0 0 0 3px rgba(120, 130, 180, 0.10);
+  }
+  .seedbox .tag {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #63667a;
+  }
+  .seedbox input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: #f1f2f6;
+    font: inherit;
+    font-size: 13px;
+    padding: 7px 2px;
+    outline: none;
+  }
+  .seedbox input::placeholder { color: #4c4e5c; }
+  .seedbox button {
+    flex: none;
+    padding: 7px 13px;
+    border: 1px solid #2c2c38;
+    border-radius: 9px;
+    background: #17171e;
+    color: #cfd1da;
+    font: inherit;
+    font-size: 11.5px;
+    cursor: pointer;
+    transition: background 0.16s ease, color 0.16s ease;
+  }
+  .seedbox button:hover { background: #21212b; color: #fff; }
+
+  .gh {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    flex: none;
+    height: 41px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid #22222b;
+    background: #0d0d12;
+    color: #c9ccd8;
+    text-decoration: none;
+    transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  }
+  .gh:hover {
+    background: #17171e;
+    border-color: #3c3c4c;
+    color: #fff;
+  }
+  .gh-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    line-height: 1;
+  }
+  .gh svg { width: 14px; height: 14px; fill: currentColor; flex: none; }
+  .gh-auth {
+    font-size: 9px;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    color: #5f6272;
+  }
+  .gh:hover .gh-auth { color: #8d90a2; }
+
+  .lang-seg { flex: none; align-self: center; height: 41px; }
+  .lang-seg button { font-size: 10.5px; padding: 4px 9px; letter-spacing: 0.02em; }
+
+  /* ---------- 主体 ---------- */
+  .studio {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 16px;
+  }
+
+  .left {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .stage {
+    position: relative;
+    height: 348px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    border: 1px solid #191920;
+    overflow: hidden;
+    transition: background 0.25s ease;
+  }
+  .stage.bg-dark { background: #0a0b0f; }
+  .stage.bg-light { background: #f0f1f4; }
+  .stage.bg-checker {
+    background-color: #16171c;
+    background-image:
+      linear-gradient(45deg, #1e1f26 25%, transparent 25%),
+      linear-gradient(-45deg, #1e1f26 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #1e1f26 75%),
+      linear-gradient(-45deg, transparent 75%, #1e1f26 75%);
+    background-size: 18px 18px;
+    background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+  }
+  #mainAvatar {
+    transition: width 0.28s cubic-bezier(0.4, 1.4, 0.5, 1), height 0.28s cubic-bezier(0.4, 1.4, 0.5, 1);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 0 2px;
+  }
+  .seg {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 10px;
+    background: #121217;
+    border: 1px solid #202027;
+  }
+  .seg button {
+    border: 0;
+    background: transparent;
+    color: #8d8f99;
+    font: inherit;
+    font-size: 11px;
+    padding: 5px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background 0.16s ease, color 0.16s ease;
+  }
+  .seg button:hover { color: #d9dbe2; }
+  .seg button.on { background: #26262f; color: #fff; }
+  .bar .spacer { flex: 1; }
+  .bar .hash {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10.5px;
+    color: #565968;
+    letter-spacing: 0.02em;
+  }
+
+  /* ---------- 参数面板 ---------- */
+  .panel-wrap {
+    position: relative;
+    min-height: 0;
+  }
+  .panel {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 18px;
+    background: #0b0b0f;
+    border: 1px solid #1b1b22;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #26262e transparent;
+  }
+  .panel::-webkit-scrollbar { width: 6px; }
+  .panel::-webkit-scrollbar-thumb { background: #26262e; border-radius: 3px; }
+
+  .panel-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .panel-head h2 {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #f2f3f7;
+  }
+  .panel-head p {
+    margin: 3px 0 0;
+    font-size: 10.5px;
+    color: #5f6272;
+  }
+  .panel-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+  }
+  .badge {
+    padding: 3px 7px;
+    border-radius: 999px;
+    font-size: 10px;
+    color: #7f8394;
+    background: #14141b;
+    border: 1px solid #23232c;
+    white-space: nowrap;
+  }
+  .badge.on {
+    color: #ffd28a;
+    border-color: #4a3a22;
+    background: #1d1710;
+  }
+  .panel-actions button {
+    padding: 4px 9px;
+    border-radius: 7px;
+    border: 1px solid #2b2b37;
+    background: #17171e;
+    color: #c9ccd8;
+    font: inherit;
+    font-size: 10.5px;
+    cursor: pointer;
+  }
+  .panel-actions button:hover { background: #20202a; color: #fff; }
+
+  .field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 0;
+  }
+  .field .f-name {
+    flex: 1;
+    font-size: 11.5px;
+    color: #838696;
+  }
+  .field input,
+  .field select {
+    width: 88px;
+    padding: 4px 6px;
+    border: 1px solid #23232c;
+    border-radius: 7px;
+    background: #101016;
+    color: #e6e8f0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    text-align: right;
+    outline: none;
+    transition: border-color 0.16s ease, color 0.16s ease;
+  }
+  .field select {
+    width: 96px;
+    padding: 4px 4px;
+    text-align: left;
+    font-family: inherit;
+  }
+  .field input:focus,
+  .field select:focus {
+    border-color: #3d3d4c;
+    background: #15151d;
+  }
+  .field.is-over input,
+  .field.is-over select {
+    border-color: #57452a;
+    color: #ffd28a;
+  }
+  .field input[type="number"]::-webkit-outer-spin-button,
+  .field input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .field .undo {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    padding: 0;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: #5d6070;
+    font-size: 12px;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .field.is-over .undo {
+    opacity: 1;
+    pointer-events: auto;
+    color: #c9a15f;
+  }
+  .field.is-over .undo:hover { color: #ffd28a; }
+  .field.is-off { opacity: 0.35; }
+  .field.is-off input { cursor: not-allowed; }
+
+  .info {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-top: 1px solid #191920;
+    padding-top: 8px;
+  }
+
+  .group { display: flex; flex-direction: column; gap: 2px; }
+  .group > h3 {
+    margin: 0 0 4px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #6b6e80;
+  }
+  .ro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 4px 0;
+    border-bottom: 1px dashed #191920;
+    font-size: 11.5px;
+    color: #838696;
+  }
+  .ro:last-child { border-bottom: 0; }
+  .ro .v {
+    color: #dfe1ea;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .swatchline { display: inline-flex; align-items: center; gap: 7px; }
+  .swatchline i {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14) inset;
+  }
+  .swatchline code {
+    font-family: inherit;
+    font-size: 10.5px;
+    color: #c9ccd8;
+  }
+
+  .exports {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-top: 2px;
+  }
+  .exports button {
+    padding: 9px 6px;
+    border: 1px solid #2b2b37;
+    border-radius: 9px;
+    background: linear-gradient(180deg, #23232c, #191920);
+    color: #e7e8ee;
+    font: inherit;
+    font-size: 11.5px;
+    cursor: pointer;
+    transition: filter 0.16s ease, border-color 0.16s ease;
+  }
+  .exports button:hover { filter: brightness(1.16); border-color: #3a3a4a; }
+  .exports button.is-done { color: #8fe2b6; border-color: #2f5946; }
+  .panel .note {
+    margin: 0;
+    font-size: 10.5px;
+    line-height: 1.6;
+    color: #555868;
+  }
+
+  /* ---------- 头像墙 ---------- */
+  .wall {
+    padding: 16px;
+    border-radius: 18px;
+    background: #0b0b0f;
+    border: 1px solid #1b1b22;
+  }
+  .wall-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .wall-head h2 {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .wall-head span { font-size: 11px; color: #63667a; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+    gap: 10px;
+  }
+  .cell {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 4px 8px;
+    border-radius: 12px;
+    background: #0e0e13;
+    border: 1px solid #17171e;
+  }
+  .cell figcaption {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 9.5px;
+    color: #55586a;
+  }
+
+  /* ---------- 截图模式：导出图带圆角，圆角外部透明 ---------- */
+  body.is-shot { background: transparent; }
+  body.is-shot .app {
+    padding: 22px;
+    border-radius: 26px;
+    background:
+      radial-gradient(900px 560px at 18% -6%, #151726 0%, rgba(6, 6, 10, 0) 62%),
+      radial-gradient(700px 480px at 92% 8%, #121820 0%, rgba(6, 6, 10, 0) 58%),
+      #060609;
+  }
+  /* 单独截取面板时，连画布底色也去掉 */
+  body.is-shot.is-shot-panel .app { background: none; }
+
+  @media (max-width: 860px) {
+    .studio { grid-template-columns: minmax(0, 1fr); }
+    .stage { height: 300px; }
+    .seedbox { max-width: none; }
+    .panel-wrap { position: static; }
+    .panel { position: static; inset: auto; max-height: 520px; }
+  }
+</style>
+</head>
+<body>
+  <div class="app">
+    <header class="head">
+      <div class="brand">
+        <h1>bot-avatar Playground</h1>
+        <p data-i18n="brandSub">字符串 → 确定性 2D 头像 · 用户无需上传</p>
+      </div>
+      <div class="seedbox">
+        <span class="tag">seed</span>
+        <input id="seedInput" value="alice" maxlength="64" spellcheck="false" autocomplete="off" aria-label="种子字符串" data-i18n-aria="seedAria" />
+        <button id="randomBtn" type="button" data-i18n="random">随机</button>
+      </div>
+      <div class="seg lang-seg" id="langSeg" role="toolbar" data-i18n-aria="langAria">
+        <button type="button" data-lang="zh" class="on">中文</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <a
+        class="gh"
+        href="https://github.com/Terencesun/bot-avatar"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="GitHub · Terencesun/bot-avatar"
+        aria-label="在 GitHub 上查看 Terencesun/bot-avatar"
+      >
+        <span class="gh-main">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+          </svg>
+          <span>bot-avatar</span>
+        </span>
+        <span class="gh-auth">Auth: Terencesun</span>
+      </a>
+    </header>
+
+    <main class="studio">
+      <section class="left">
+        <div class="stage bg-dark" id="stage">
+          <bot-avatar id="mainAvatar" seed="alice" size="240"></bot-avatar>
+        </div>
+        <div class="bar">
+          <div class="seg" id="sizeSeg" role="toolbar" data-i18n-aria="sizeAria">
+            <button type="button" data-size="240" class="on">240</button>
+            <button type="button" data-size="128">128</button>
+            <button type="button" data-size="72">72</button>
+            <button type="button" data-size="32">32</button>
+          </div>
+          <div class="seg" id="bgSeg" role="toolbar" data-i18n-aria="bgAria">
+            <button type="button" data-bg="dark" class="on" data-i18n="bgDark">深色</button>
+            <button type="button" data-bg="light" data-i18n="bgLight">浅色</button>
+            <button type="button" data-bg="checker" data-i18n="bgChecker">棋盘</button>
+          </div>
+          <span class="spacer"></span>
+          <span class="hash" id="hashOut">—</span>
+        </div>
+      </section>
+
+      <aside class="panel-wrap">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 data-i18n="paramsTitle">全部参数</h2>
+              <p data-i18n="paramsHint">直接修改即覆盖推导值</p>
+            </div>
+            <div class="panel-actions">
+              <span class="badge" id="overrideBadge">派生</span>
+              <button type="button" id="resetBtn" data-i18n="reset">重置</button>
+            </div>
+          </div>
+
+          <div id="paramGroups"></div>
+
+          <div class="info">
+            <div class="ro"><span data-i18n="family">族</span><span class="v" id="pShapeFamily">—</span></div>
+            <div class="ro"><span data-i18n="palette">色板</span><span class="v swatchline"><i id="pSwatch"></i><span id="pColorName">—</span></span></div>
+            <div class="ro"><span>seed</span><span class="v" id="pSeed">—</span></div>
+            <div class="ro"><span>cyrb53</span><span class="v" id="pHash">—</span></div>
+          </div>
+
+          <div class="exports">
+            <button type="button" data-act="copy-svg" data-i18n="exportSvg">复制 SVG</button>
+            <button type="button" data-act="png" data-i18n="exportPng">下载 PNG</button>
+            <button type="button" data-act="copy-usage" data-i18n="copyUsage">复制用法</button>
+            <button type="button" data-act="copy-config" data-i18n="copyConfig">复制配置</button>
+          </div>
+          <p class="note" data-i18n="note">修改任意参数即锁定为覆盖值；点行尾 ↺ 或「重置」回到字符串推导。同一 seed + 同一覆盖 = 同一头像。</p>
+        </div>
+      </aside>
+    </main>
+
+    <section class="wall">
+      <div class="wall-head">
+        <h2 data-i18n="wallTitle">头像墙</h2>
+        <span data-i18n="wallHint">当前 seed 的 16 个变体（seed + #n），验证同源一致性</span>
+      </div>
+      <div class="grid" id="wall"></div>
+    </section>
+  </div>
+
+<script type="module" src="./main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-playground/
+coverage/
+*.local
+.vite/
+.vitest-cache/
+.trae-html-share-packages/
+tsup.config.bundled_*.mjs
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
