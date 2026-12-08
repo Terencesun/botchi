@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://cdn.jsdelivr.net/gh/Terencesun/bot-avatar@main/docs/images/hero.png" alt="bot-avatar — 把任意字符串变成确定性 2D 头像" width="100%" />
+<img src="https://cdn.jsdelivr.net/gh/Terencesun/bot-avatar@master/docs/images/hero.png" alt="bot-avatar — 把任意字符串变成确定性 2D 头像" width="100%" />
 
 # bot-avatar
 
@@ -196,7 +196,7 @@ botAvatarSVG("alice", {
 | `motion` | `breath`、`blink`、`delay`、`sway`、`swayDur`、`hop`、`hopDelay`、`gaze` | 动画周期与相位（秒，`sway` 为度） |
 
 <div align="center">
-<img src="https://cdn.jsdelivr.net/gh/Terencesun/bot-avatar@main/docs/images/params.png" alt="参数面板，覆盖项高亮显示" width="300" />
+<img src="https://cdn.jsdelivr.net/gh/Terencesun/bot-avatar@master/docs/images/params.png" alt="参数面板，覆盖项高亮显示" width="300" />
 </div>
 
 只有「同一 seed + 同一 overrides」才是稳定可复现的组合。
@@ -206,7 +206,7 @@ botAvatarSVG("alice", {
 `size` 只影响呈现，不参与推导。
 
 <div align="center">
-<img src="https://cdn.jsdelivr.net/gh/Terencesun/bot-avatar@main/docs/images/sizes.png" alt="同一头像的 32、72、128、240 像素版本" width="640" />
+<img src="https://cdn.jsdelivr.net/gh/Terencesun/bot-avatar@master/docs/images/sizes.png" alt="同一头像的 32、72、128、240 像素版本" width="640" />
 </div>
 
 ## 头像墙
@@ -214,7 +214,7 @@ botAvatarSVG("alice", {
 每一格都是不同的 seed；动效周期与相位也各不相同，所以它们不会整齐划一地一起动。
 
 <div align="center">
-<img src="https://cdn.jsdelivr.net/gh/Terencesun/bot-avatar@main/docs/images/gallery.gif" alt="16 个确定性 Bot 头像组成的动图墙" width="720" />
+<img src="https://cdn.jsdelivr.net/gh/Terencesun/bot-avatar@master/docs/images/gallery.gif" alt="16 个确定性 Bot 头像组成的动图墙" width="720" />
 </div>
 
 ## 形象是怎么算出来的
@@ -250,33 +250,15 @@ seed.trim()
 ## Playground
 
 <div align="center">
-<img src="https://cdn.jsdelivr.net/gh/Terencesun/bot-avatar@main/docs/images/playground.png" alt="bot-avatar Playground" width="900" />
+<img src="https://cdn.jsdelivr.net/gh/Terencesun/bot-avatar@master/docs/images/playground.png" alt="bot-avatar Playground" width="900" />
 </div>
 
-Playground 位于 [`playground/`](./playground)，通过 Vite 别名直接引用源码，所以它验证的就是真实公开 API。
+本地启动：
 
 ```bash
 pnpm install
 pnpm dev          # http://localhost:5173
-pnpm build:playground
-pnpm preview      # http://localhost:4173
 ```
-
-`build:playground` 使用根路径 base，产物可以放在任意路径下托管；`build:playground:pages` 使用 GitHub Pages 需要的 `/bot-avatar/` base。
-
-支持实时输入 seed、把任意推导参数改成覆盖值（高亮显示、可单项还原）、切换尺寸与背景、查看 16 变体头像墙，并导出 SVG、512px PNG、用法片段和完整配置 JSON。界面支持中英文切换：首次访问跟随浏览器语言，记住你的选择，切换即时生效、无需刷新。
-
-无论哪种构建，都必须通过 HTTP 打开（`pnpm preview` 或任意静态服务器）——浏览器禁止从 `file://` 加载 ES module，直接双击 `dist-playground/index.html` 会白屏。
-
-每次推送到 `main` 都会部署到 GitHub Pages：[terencesun.github.io/bot-avatar](https://terencesun.github.io/bot-avatar/)。
-
-重新生成 README 展示图（使用 Playwright；首次可执行 `pnpm exec playwright install chromium`，或直接使用本机 Chrome/Edge，脚本会自动回退）：
-
-```bash
-pnpm shots
-```
-
-脚本用 Vite 起服务、Playwright 截图，并用 `gifenc` 编码头像墙。GIF 不靠真实等待：所有 CSS 动画通过 Web Animations API 暂停并逐帧定位，因此帧精确且可复现。
 
 ## 兼容性
 

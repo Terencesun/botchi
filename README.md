@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://cdn.jsdelivr.net/gh/Terencesun/bot-avatar@main/docs/images/hero.png" alt="bot-avatar — deterministic 2D bot avatars from any string" width="100%" />
+<img src="https://cdn.jsdelivr.net/gh/Terencesun/bot-avatar@master/docs/images/hero.png" alt="bot-avatar — deterministic 2D bot avatars from any string" width="100%" />
 
 # bot-avatar
 
@@ -196,7 +196,7 @@ botAvatarSVG("alice", {
 | `motion` | `breath`, `blink`, `delay`, `sway`, `swayDur`, `hop`, `hopDelay`, `gaze` | Animation periods and phases in seconds (degrees for `sway`) |
 
 <div align="center">
-<img src="https://cdn.jsdelivr.net/gh/Terencesun/bot-avatar@main/docs/images/params.png" alt="Parameter panel with overridden fields highlighted" width="300" />
+<img src="https://cdn.jsdelivr.net/gh/Terencesun/bot-avatar@master/docs/images/params.png" alt="Parameter panel with overridden fields highlighted" width="300" />
 </div>
 
 The same seed with the same overrides is the only reproducible combination.
@@ -206,7 +206,7 @@ The same seed with the same overrides is the only reproducible combination.
 `size` is purely presentational — it never enters the derivation.
 
 <div align="center">
-<img src="https://cdn.jsdelivr.net/gh/Terencesun/bot-avatar@main/docs/images/sizes.png" alt="The same avatar rendered at 32, 72, 128 and 240 pixels" width="640" />
+<img src="https://cdn.jsdelivr.net/gh/Terencesun/bot-avatar@master/docs/images/sizes.png" alt="The same avatar rendered at 32, 72, 128 and 240 pixels" width="640" />
 </div>
 
 ## A wall of seeds
@@ -214,7 +214,7 @@ The same seed with the same overrides is the only reproducible combination.
 Each cell below is a different seed; the motion periods and phases differ too, so they never move in lockstep.
 
 <div align="center">
-<img src="https://cdn.jsdelivr.net/gh/Terencesun/bot-avatar@main/docs/images/gallery.gif" alt="Animated wall of 16 deterministic bot avatars" width="720" />
+<img src="https://cdn.jsdelivr.net/gh/Terencesun/bot-avatar@master/docs/images/gallery.gif" alt="Animated wall of 16 deterministic bot avatars" width="720" />
 </div>
 
 ## How it works
@@ -250,33 +250,15 @@ Periods, amplitudes and phases are derived from the seed, so avatars never move 
 ## Playground
 
 <div align="center">
-<img src="https://cdn.jsdelivr.net/gh/Terencesun/bot-avatar@main/docs/images/playground.png" alt="The bot-avatar playground" width="900" />
+<img src="https://cdn.jsdelivr.net/gh/Terencesun/bot-avatar@master/docs/images/playground.png" alt="The bot-avatar playground" width="900" />
 </div>
 
-The playground lives in [`playground/`](./playground) and imports the library through Vite aliases, so it always exercises the real public API.
+Run it locally:
 
 ```bash
 pnpm install
 pnpm dev          # http://localhost:5173
-pnpm build:playground
-pnpm preview      # http://localhost:4173
 ```
-
-`build:playground` uses a root base so the output can be served from any path; `build:playground:pages` builds with the `/bot-avatar/` base used by GitHub Pages.
-
-It supports live seed input, editing any derived parameter as an override (highlighted, with per-field reset), size and background presets, a 16-variant wall, and export to SVG, 512px PNG, usage snippets and a full config JSON. The UI is bilingual (中文 / English): it follows the browser language on first visit, remembers your choice, and switches instantly without reloading.
-
-Either build must be opened over HTTP (`pnpm preview` or any static server) — browsers refuse to load ES modules from `file://`, so double-clicking `dist-playground/index.html` shows a blank page.
-
-A hosted copy is deployed to GitHub Pages on every push to `main`: [terencesun.github.io/bot-avatar](https://terencesun.github.io/bot-avatar/).
-
-Regenerate the README images (Playwright; install Chromium once with `pnpm exec playwright install chromium`, or have Chrome/Edge available — the script falls back to them):
-
-```bash
-pnpm shots
-```
-
-The script serves the playground with Vite, captures the showcase page with Playwright, and encodes the avatar wall with `gifenc`. Frames are not timed with real delays: every CSS animation is paused and stepped through the Web Animations API, so the GIF is frame-exact and reproducible.
 
 ## Browser support
 
