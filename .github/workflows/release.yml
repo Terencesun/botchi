@@ -25,4 +25,12 @@ jobs:
       - run: pnpm test
       - run: pnpm build
       - name: Publish to npm
-        run: npm publish --provenance --access public
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          if [[ "$version" == *-* ]]; then
+            dist_tag="${version#*-}"
+            dist_tag="${dist_tag%%.*}"
+          else
+            dist_tag="latest"
+          fi
+          npm publish --provenance --access public --tag "$dist_tag"
