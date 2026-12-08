@@ -237,13 +237,13 @@ seed.trim()
 
 ## Animations
 
-All idle animation is CSS-driven, so a wall of dozens of avatars stays smooth; only pointer tracking adds a `pointermove` listener while hovered:
+All idle animation is CSS-driven, so a wall of dozens of avatars stays smooth; only eye tracking adds a page-wide `pointermove` listener:
 
 - breathing and blinking (occasional double blinks)
 - gentle swaying
 - a small squash-and-stretch hop every 9–15 seconds
-- idle gaze wandering
-- pointer tracking while hovered, back to wandering on leave
+- idle gaze wandering until the pointer first moves
+- pointer tracking that follows the cursor anywhere on the page
 
 Periods, amplitudes and phases are derived from the seed, so avatars never move in lockstep. Everything stops under `prefers-reduced-motion: reduce`.
 

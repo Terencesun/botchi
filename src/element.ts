@@ -59,8 +59,6 @@ const clamp = (value: number, min: number, max: number) => Math.min(max, Math.ma
 const round = (value: number) => Math.round(value * 100) / 100;
 
 export class BotAvatarElement extends HTMLElementBase {
-  #onEnter: (() => void) | null = null;
-  #onLeave: (() => void) | null = null;
   #onMove: ((event: PointerEvent) => void) | null = null;
   #lastLabel: string | null = null;
 
@@ -134,46 +132,30 @@ export class BotAvatarElement extends HTMLElementBase {
   }
 
   #bindGaze(): void {
-    if (this.#onEnter) return;
+    if (this.#onMove) return;
 
+    // 视线跟随整个页面：指针在视口内任意位置移动都会触发，位移按视口尺寸归一化
     const onMove = (event: PointerEvent) => {
+      this.classList.add("is-tracking");
       const look = this.shadowRoot?.querySelector(".ba-look");
       if (!look) return;
       const rect = this.getBoundingClientRect();
-      const span = Math.max(48, rect.width / 2);
-      const dx = clamp((event.clientX - (rect.left + rect.width / 2)) / span, -1, 1) * 5.6;
-      const dy = clamp((event.clientY - (rect.top + rect.height / 2)) / span, -1, 1) * 4.4;
+      const halfW = Math.max(window.innerWidth / 2, 1);
+      const halfH = Math.max(window.innerHeight / 2, 1);
+      const dx = clamp((event.clientX - (rect.left + rect.width / 2)) / halfW, -1, 1) * 5.6;
+      const dy = clamp((event.clientY - (rect.top + rect.height / 2)) / halfH, -1, 1) * 4.4;
       look.setAttribute("transform", `translate(${round(dx)} ${round(dy)})`);
     };
 
-    const onEnter = () => {
-      this.classList.add("is-tracking");
-      document.addEventListener("pointermove", onMove, { passive: true });
-    };
-
-    const onLeave = () => {
-      this.classList.remove("is-tracking");
-      document.removeEventListener("pointermove", onMove);
-      const look = this.shadowRoot?.querySelector(".ba-look");
-      if (look) look.removeAttribute("transform");
-    };
-
     this.#onMove = onMove;
-    this.#onEnter = onEnter;
-    this.#onLeave = onLeave;
-
-    this.addEventListener("pointerenter", onEnter);
-    this.addEventListener("pointerleave", onLeave);
+    document.addEventListener("pointermove", onMove, { passive: true });
   }
 
   #unbindGaze(): void {
-    if (!this.#onEnter || !this.#onLeave) return;
-    this.removeEventListener("pointerenter", this.#onEnter);
-    this.removeEventListener("pointerleave", this.#onLeave);
-    if (this.#onMove) document.removeEventListener("pointermove", this.#onMove);
-    this.#onEnter = null;
-    this.#onLeave = null;
+    if (!this.#onMove) return;
+    document.removeEventListener("pointermove", this.#onMove);
     this.#onMove = null;
+    this.classList.remove("is-tracking");
   }
 }
 
