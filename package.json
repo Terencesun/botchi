@@ -1,6 +1,6 @@
 {
   "name": "@terencesun/botchi",
-  "version": "0.1.0-alpha.2",
+  "version": "1.0.0",
   "description": "Deterministic 2D bot avatars from any string. Zero dependencies, SSR-safe SVG plus an animated <bot-chi> web component.",
   "keywords": [
     "avatar",
