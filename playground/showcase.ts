@@ -1,7 +1,7 @@
-import { defineBotAvatar } from "bot-avatar/element";
+import { defineBotchi } from "botchi/element";
 
 // 显式注册，避免纯副作用 import 在构建时被 tree-shaking 删除
-defineBotAvatar();
+defineBotchi();
 
 const SEEDS = [
   "alice",
@@ -23,7 +23,7 @@ const SEEDS = [
 ];
 
 const makeAvatar = (seed: string, size: number): HTMLElement => {
-  const avatar = document.createElement("bot-avatar");
+  const avatar = document.createElement("bot-chi");
   avatar.setAttribute("seed", seed);
   avatar.setAttribute("size", String(size));
   return avatar;

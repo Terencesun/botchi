@@ -1,14 +1,14 @@
-export { botAvatarParams, botAvatarShapes, botAvatarSVG } from "./core";
+export { botchiParams, botchiShapes, botchiSVG } from "./core";
 export type {
-  BotAvatarColor,
-  BotAvatarEye,
-  BotAvatarMotion,
-  BotAvatarOptions,
-  BotAvatarOverrides,
-  BotAvatarParams,
-  BotAvatarShape,
-  BotAvatarShapeFamily,
-  BotAvatarShapeId,
-  BotAvatarShapeInfo,
-  BotAvatarShapeType,
+  BotchiColor,
+  BotchiEye,
+  BotchiMotion,
+  BotchiOptions,
+  BotchiOverrides,
+  BotchiParams,
+  BotchiShape,
+  BotchiShapeFamily,
+  BotchiShapeId,
+  BotchiShapeInfo,
+  BotchiShapeType,
 } from "./types";

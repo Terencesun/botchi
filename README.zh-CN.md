@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="https://cdn.jsdelivr.net/gh/Terencesun/bot-avatar@master/docs/images/hero.png" alt="bot-avatar — 把任意字符串变成确定性 2D 头像" width="100%" />
+<img src="https://cdn.jsdelivr.net/gh/Terencesun/botchi@master/docs/images/hero.png" alt="botchi — 把任意字符串变成确定性 2D 头像" width="100%" />
 
-# bot-avatar
+# botchi
 
 **把任意字符串确定性地变成一个 2D Bot 头像。** 无需上传、不发请求、零依赖。
 
-[![npm version](https://img.shields.io/npm/v/bot-avatar.svg)](https://www.npmjs.com/package/bot-avatar)
-[![CI](https://github.com/Terencesun/bot-avatar/actions/workflows/ci.yml/badge.svg)](https://github.com/Terencesun/bot-avatar/actions/workflows/ci.yml)
-[![license](https://img.shields.io/npm/l/bot-avatar.svg)](./LICENSE)
+[![npm version](https://img.shields.io/npm/v/botchi.svg)](https://www.npmjs.com/package/botchi)
+[![CI](https://github.com/Terencesun/botchi/actions/workflows/ci.yml/badge.svg)](https://github.com/Terencesun/botchi/actions/workflows/ci.yml)
+[![license](https://img.shields.io/npm/l/botchi.svg)](./LICENSE)
 
-[在线 Playground](https://terencesun.github.io/bot-avatar/) · [English](./README.md)
+[在线 Playground](https://terencesun.github.io/botchi/) · [English](./README.md)
 
 </div>
 
@@ -24,7 +24,7 @@
 
 - **确定性**：同一个字符串永远得到同一张脸，刷新、换机器、换服务端都不变。
 - **零依赖**：一个很小的全类型化包（ESM + CJS），没有供应链负担。
-- **前后端通用**：纯函数输出静态 SVG 字符串，可直接用于 SSR、邮件模板、`<img>`；浏览器的 `<bot-avatar>` 自定义元素负责带动效的版本。
+- **前后端通用**：纯函数输出静态 SVG 字符串，可直接用于 SSR、邮件模板、`<img>`；浏览器的 `<bot-chi>` 自定义元素负责带动效的版本。
 - **SSR 安全**：核心入口不会触碰 `HTMLElement`、`window` 或 `document`。
 - **参数可覆盖**：由 seed 推导出的所有数值参数与形状 id 都能按需覆盖。
 - **不需要图床**：头像由文本生成，没有存储、审核和隐私问题。
@@ -32,9 +32,9 @@
 ## 安装
 
 ```bash
-npm install bot-avatar
-# pnpm add bot-avatar
-# yarn add bot-avatar
+npm install botchi
+# pnpm add botchi
+# yarn add botchi
 ```
 
 ## 快速开始
@@ -42,31 +42,31 @@ npm install bot-avatar
 ### 带动效的自定义元素
 
 ```html
-<script type="module" src="https://esm.sh/bot-avatar/element"></script>
+<script type="module" src="https://esm.sh/botchi/element"></script>
 
-<bot-avatar seed="alice" size="64"></bot-avatar>
-<bot-avatar seed="user_1024" size="96"></bot-avatar>
+<bot-chi seed="alice" size="64"></bot-chi>
+<bot-chi seed="user_1024" size="96"></bot-chi>
 ```
 
 配合打包器时：
 
 ```js
-import "bot-avatar/element";
+import "botchi/element";
 
-const avatar = document.createElement("bot-avatar");
+const avatar = document.createElement("bot-chi");
 avatar.setAttribute("seed", "alice");
 avatar.setAttribute("size", "64");
 document.body.append(avatar);
 ```
 
-导入即自动注册。`defineBotAvatar("my-avatar")` 可以换成自定义标签名，重复调用是安全的。
+导入即自动注册。`defineBotchi("my-avatar")` 可以换成自定义标签名，重复调用是安全的。
 
 ### 静态 SVG（SSR / 邮件 / `<img>`）
 
 ```js
-import { botAvatarSVG } from "bot-avatar";
+import { botchiSVG } from "botchi";
 
-const svg = botAvatarSVG("alice", { size: 64 });
+const svg = botchiSVG("alice", { size: 64 });
 // => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="64" …>…</svg>'
 ```
 
@@ -75,23 +75,23 @@ Node、Deno、Bun、边缘运行时都能直接跑，不依赖 DOM。
 ### React
 
 ```jsx
-import { botAvatarSVG } from "bot-avatar";
+import { botchiSVG } from "botchi";
 
-function BotAvatar({ seed, size = 64 }) {
+function Botchi({ seed, size = 64 }) {
   return (
     <span
       style={{ display: "inline-block", width: size, height: size, lineHeight: 0 }}
-      dangerouslySetInnerHTML={{ __html: botAvatarSVG(seed, { size }) }}
+      dangerouslySetInnerHTML={{ __html: botchiSVG(seed, { size }) }}
     />
   );
 }
 ```
 
-想要动效，可以在入口处 `import "bot-avatar/element"`，然后直接渲染 `<bot-avatar seed={seed} size={size} />`。
+想要动效，可以在入口处 `import "botchi/element"`，然后直接渲染 `<bot-chi seed={seed} size={size} />`。
 
 ## API
 
-### `botAvatarSVG(seed, options?)`
+### `botchiSVG(seed, options?)`
 
 返回静态 SVG 字符串，不含脚本与动画，适用于 SSR、邮件和 `img.src` 的 data URI。
 
@@ -102,7 +102,7 @@ function BotAvatar({ seed, size = 64 }) {
 | `options.label` | `string` | 同 `seed` | `aria-label` 内容 |
 | `options.overrides` | `object` | — | 部分参数覆盖，见下文 |
 
-### `botAvatarParams(seed, overrides?)`
+### `botchiParams(seed, overrides?)`
 
 返回由 seed 推导出的全部参数，适合调试面板、快照或业务判断。
 
@@ -123,47 +123,47 @@ function BotAvatar({ seed, size = 64 }) {
 }
 ```
 
-### `botAvatarShapes`
+### `botchiShapes`
 
 形状目录，用于生成选择器，避免手写 id。
 
 ```js
-import { botAvatarShapes } from "bot-avatar";
+import { botchiShapes } from "botchi";
 // [{ id, name, type, family, familyName }, …]
 ```
 
-### `<bot-avatar>`
+### `<bot-chi>`
 
 | 属性 | 默认 | 说明 |
 | --- | --- | --- |
 | `seed` | `""` | 种子字符串 |
-| `size` | `64` | 像素尺寸，写入 CSS 变量 `--ba-size`；外部 `width/height` 优先 |
+| `size` | `64` | 像素尺寸，写入 CSS 变量 `--bc-size`；外部 `width/height` 优先 |
 | `label` | 同 `seed` | 无障碍标签，写入 `aria-label`；你手动设置的 `aria-label` 会被保留 |
 | `overrides` | — | JSON 字符串形式的覆盖；`el.overrides` 属性读写普通对象 |
 
 元素渲染在 Shadow DOM 中，样式与外部隔离，宿主自动带有 `role="img"`。
 
 ```html
-<bot-avatar
+<bot-chi
   seed="alice"
   size="64"
   overrides='{"shape":{"id":"star"},"color":{"h":210}}'
-></bot-avatar>
+></bot-chi>
 ```
 
 ```js
-document.querySelector("bot-avatar").overrides = { motion: { hop: 4 } };
+document.querySelector("bot-chi").overrides = { motion: { hop: 4 } };
 ```
 
-### `BotAvatarElement` 与 `defineBotAvatar(tagName?)`
+### `BotchiElement` 与 `defineBotchi(tagName?)`
 
-从 `bot-avatar/element` 导出，用于手动注册或继承：
+从 `botchi/element` 导出，用于手动注册或继承：
 
 ```js
-import { BotAvatarElement, defineBotAvatar } from "bot-avatar/element";
+import { BotchiElement, defineBotchi } from "botchi/element";
 
-defineBotAvatar("fancy-avatar");
-// customElements.define("other-avatar", BotAvatarElement);
+defineBotchi("fancy-avatar");
+// customElements.define("other-avatar", BotchiElement);
 ```
 
 ## 参数覆盖
@@ -171,7 +171,7 @@ defineBotAvatar("fancy-avatar");
 `overrides` 是推导参数的部分拷贝：只替换传入的字段，其余仍然跟随 seed。合并是按分组进行的浅合并，未知字段被忽略，非数字值被丢弃；`shape.id` 必须是 10 个内置形状之一。切换 `shape.id` 时，未显式覆盖的几何参数会回落到新形状的预设值。
 
 ```js
-botAvatarSVG("alice", {
+botchiSVG("alice", {
   overrides: {
     shape: { id: "star", rot: 12 },
     color: { h: 210, s: 80, l: 60 },
@@ -196,7 +196,7 @@ botAvatarSVG("alice", {
 | `motion` | `breath`、`blink`、`delay`、`sway`、`swayDur`、`hop`、`hopDelay`、`gaze` | 动画周期与相位（秒，`sway` 为度） |
 
 <div align="center">
-<img src="https://cdn.jsdelivr.net/gh/Terencesun/bot-avatar@master/docs/images/params.png" alt="参数面板，覆盖项高亮显示" width="300" />
+<img src="https://cdn.jsdelivr.net/gh/Terencesun/botchi@master/docs/images/params.png" alt="参数面板，覆盖项高亮显示" width="300" />
 </div>
 
 只有「同一 seed + 同一 overrides」才是稳定可复现的组合。
@@ -206,7 +206,7 @@ botAvatarSVG("alice", {
 `size` 只影响呈现，不参与推导。
 
 <div align="center">
-<img src="https://cdn.jsdelivr.net/gh/Terencesun/bot-avatar@master/docs/images/sizes.png" alt="同一头像的 32、72、128、240 像素版本" width="640" />
+<img src="https://cdn.jsdelivr.net/gh/Terencesun/botchi@master/docs/images/sizes.png" alt="同一头像的 32、72、128、240 像素版本" width="640" />
 </div>
 
 ## 头像墙
@@ -214,7 +214,7 @@ botAvatarSVG("alice", {
 每一格都是不同的 seed；动效周期与相位也各不相同，所以它们不会整齐划一地一起动。
 
 <div align="center">
-<img src="https://cdn.jsdelivr.net/gh/Terencesun/bot-avatar@master/docs/images/gallery.gif" alt="16 个确定性 Bot 头像组成的动图墙" width="720" />
+<img src="https://cdn.jsdelivr.net/gh/Terencesun/botchi@master/docs/images/gallery.gif" alt="16 个确定性 Bot 头像组成的动图墙" width="720" />
 </div>
 
 ## 形象是怎么算出来的
@@ -250,7 +250,7 @@ seed.trim()
 ## Playground
 
 <div align="center">
-<img src="https://cdn.jsdelivr.net/gh/Terencesun/bot-avatar@master/docs/images/playground.png" alt="bot-avatar Playground" width="900" />
+<img src="https://cdn.jsdelivr.net/gh/Terencesun/botchi@master/docs/images/playground.png" alt="botchi Playground" width="900" />
 </div>
 
 本地启动：
@@ -262,8 +262,8 @@ pnpm dev          # http://localhost:5173
 
 ## 兼容性
 
-- `bot-avatar/element` 在 ES2020 语法基础上还需要 `customElements`、Shadow DOM 与 CSS 自定义属性：Chrome 80+、Safari 13.1+、Firefox 72+
-- `bot-avatar` 核心不依赖 DOM，可运行在任何支持 ES2020 的环境（`engines` 要求 Node 18+）
+- `botchi/element` 在 ES2020 语法基础上还需要 `customElements`、Shadow DOM 与 CSS 自定义属性：Chrome 80+、Safari 13.1+、Firefox 72+
+- `botchi` 核心不依赖 DOM，可运行在任何支持 ES2020 的环境（`engines` 要求 Node 18+）
 - 静态 SVG 不含脚本，可嵌入邮件与第三方页面
 
 ## 已知边界

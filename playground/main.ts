@@ -1,14 +1,14 @@
-import type { BotAvatarOverrides, BotAvatarParams } from "bot-avatar";
-import { botAvatarParams, botAvatarShapes, botAvatarSVG } from "bot-avatar";
-import { defineBotAvatar } from "bot-avatar/element";
+import type { BotchiOverrides, BotchiParams } from "botchi";
+import { botchiParams, botchiShapes, botchiSVG } from "botchi";
+import { defineBotchi } from "botchi/element";
 
 // 显式注册，避免纯副作用 import 在构建时被 tree-shaking 删除
-defineBotAvatar();
+defineBotchi();
 
 type Lang = "zh" | "en";
 type AnyRecord = Record<string, unknown>;
 
-const LANG_STORAGE_KEY = "bot-avatar-lang";
+const LANG_STORAGE_KEY = "botchi-lang";
 
 const MESSAGES: Record<Lang, Record<string, string>> = {
   zh: {
@@ -40,7 +40,7 @@ const MESSAGES: Record<Lang, Record<string, string>> = {
     downloaded: "已下载",
     emptySeed: "（空）",
     customColor: "自定义",
-    usageComment: "引入即自动注册 <bot-avatar>",
+    usageComment: "引入即自动注册 <bot-chi>",
     resetField: "恢复推导值",
     groupShape: "形状",
     groupColor: "颜色",
@@ -97,7 +97,7 @@ const MESSAGES: Record<Lang, Record<string, string>> = {
     downloaded: "Downloaded",
     emptySeed: "(empty)",
     customColor: "Custom",
-    usageComment: "Import once to register <bot-avatar>",
+    usageComment: "Import once to register <bot-chi>",
     resetField: "Restore derived value",
     groupShape: "Shape",
     groupColor: "Color",
@@ -198,8 +198,8 @@ const familyLabel = (family: string, zhName: string): string =>
 
 const colorLabel = (name: string): string => (lang === "zh" ? name : (PALETTE_EN[name] ?? name));
 
-interface BotAvatarElement extends HTMLElement {
-  overrides: BotAvatarOverrides;
+interface BotchiElement extends HTMLElement {
+  overrides: BotchiOverrides;
 }
 
 interface FieldControl {
@@ -221,15 +221,15 @@ const $ = <T extends HTMLElement>(id: string): T => {
 };
 
 const seedInput = $<HTMLInputElement>("seedInput");
-const mainAvatar = $<BotAvatarElement>("mainAvatar");
+const mainAvatar = $<BotchiElement>("mainAvatar");
 const stage = $("stage");
 const wall = $("wall");
 const groupsEl = $("paramGroups");
 const langSeg = $("langSeg");
 
 let currentSeed = "alice";
-let overrides: BotAvatarOverrides = {};
-let params: BotAvatarParams = botAvatarParams(currentSeed);
+let overrides: BotchiOverrides = {};
+let params: BotchiParams = botchiParams(currentSeed);
 
 const hex = (n: number) => `0x${n.toString(16)}`;
 
@@ -289,7 +289,7 @@ function countOverrides(object: unknown): number {
   );
 }
 
-const asRecord = (value: BotAvatarOverrides) => value as AnyRecord;
+const asRecord = (value: BotchiOverrides) => value as AnyRecord;
 
 /* ---------- 参数表单 ---------- */
 const FIELDS: FieldRow[] = [
@@ -335,7 +335,7 @@ const groupTitles: Array<{ element: HTMLHeadingElement; key: string }> = [];
 function fillShapeOptions(select: HTMLSelectElement): void {
   const current = select.value;
   select.replaceChildren(
-    ...botAvatarShapes.map((shape) => {
+    ...botchiShapes.map((shape) => {
       const option = document.createElement("option");
       option.value = shape.id;
       option.textContent = `${shapeLabel(shape)} · ${familyLabel(shape.family, shape.familyName)}`;
@@ -491,7 +491,7 @@ function renderInfo(): void {
 }
 
 function live(force = false): void {
-  params = botAvatarParams(currentSeed, overrides);
+  params = botchiParams(currentSeed, overrides);
   mainAvatar.setAttribute("seed", currentSeed);
   mainAvatar.overrides = overrides;
   syncFields(force);
@@ -504,7 +504,7 @@ function renderWall(seed: string): void {
     const cell = document.createElement("figure");
     cell.className = "cell";
 
-    const avatar = document.createElement("bot-avatar") as BotAvatarElement;
+    const avatar = document.createElement("bot-chi") as BotchiElement;
     avatar.setAttribute("seed", `${seed}#${i}`);
     avatar.setAttribute("size", "56");
     if (countOverrides(overrides) > 0) avatar.overrides = overrides;
@@ -646,7 +646,7 @@ function safeName(seed: string): string {
 
 function downloadPNG(): void {
   const size = 512;
-  const svg = botAvatarSVG(currentSeed, { size, label: currentSeed || "bot avatar", overrides });
+  const svg = botchiSVG(currentSeed, { size, label: currentSeed || "bot avatar", overrides });
   const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }));
   const image = new Image();
   image.onload = () => {
@@ -677,13 +677,13 @@ function usageSnippet(): string {
   const overridesOption = active ? `, overrides: ${JSON.stringify(overrides)}` : "";
 
   return `<!-- ${t("usageComment")} -->
-<script type="module" src="https://esm.sh/bot-avatar/element"></script>
+<script type="module" src="https://esm.sh/botchi/element"></script>
 
-<bot-avatar seed="${seedAttr}" size="64"${overridesAttr}></bot-avatar>
+<bot-chi seed="${seedAttr}" size="64"${overridesAttr}></bot-chi>
 
 <script type="module">
-  import { botAvatarSVG } from "https://esm.sh/bot-avatar";
-  const svg = botAvatarSVG(${JSON.stringify(seed)}, { size: 64${overridesOption} });
+  import { botchiSVG } from "https://esm.sh/botchi";
+  const svg = botchiSVG(${JSON.stringify(seed)}, { size: 64${overridesOption} });
 </script>`;
 }
 
@@ -693,7 +693,7 @@ document.querySelector(".exports")?.addEventListener("click", async (event) => {
   const act = button.dataset.act;
 
   if (act === "copy-svg") {
-    const ok = await writeClipboard(botAvatarSVG(currentSeed, { size: 512, overrides }));
+    const ok = await writeClipboard(botchiSVG(currentSeed, { size: 512, overrides }));
     flash(button, ok ? t("copied") : t("copyFailed"));
   } else if (act === "png") {
     downloadPNG();

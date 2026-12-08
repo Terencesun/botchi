@@ -1,7 +1,7 @@
 {
-  "name": "bot-avatar",
+  "name": "botchi",
   "version": "0.1.0-alpha.1",
-  "description": "Deterministic 2D bot avatars from any string. Zero dependencies, SSR-safe SVG plus an animated <bot-avatar> web component.",
+  "description": "Deterministic 2D bot avatars from any string. Zero dependencies, SSR-safe SVG plus an animated <bot-chi> web component.",
   "keywords": [
     "avatar",
     "bot",
@@ -16,13 +16,13 @@
   ],
   "license": "MIT",
   "author": "Terencesun",
-  "homepage": "https://terencesun.github.io/bot-avatar/",
+  "homepage": "https://terencesun.github.io/botchi/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Terencesun/bot-avatar.git"
+    "url": "git+https://github.com/Terencesun/botchi.git"
   },
   "bugs": {
-    "url": "https://github.com/Terencesun/bot-avatar/issues"
+    "url": "https://github.com/Terencesun/botchi/issues"
   },
   "type": "module",
   "sideEffects": [
@@ -68,7 +68,7 @@
     "dev": "vite",
     "build": "tsup",
     "build:playground": "vite build",
-    "build:playground:pages": "vite build --base=/bot-avatar/",
+    "build:playground:pages": "vite build --base=/botchi/",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

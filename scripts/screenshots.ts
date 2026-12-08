@@ -45,11 +45,11 @@ async function freezeAnimations(page: Page, time = 0): Promise<void> {
 
 async function waitForAvatars(page: Page): Promise<void> {
   await page.evaluate(`(async () => {
-    await customElements.whenDefined("bot-avatar");
+    await customElements.whenDefined("bot-chi");
     await document.fonts.ready;
   })()`);
   await page.waitForFunction(
-    'Array.from(document.querySelectorAll("bot-avatar")).every((element) => element.shadowRoot && element.shadowRoot.querySelector("svg"))',
+    'Array.from(document.querySelectorAll("bot-chi")).every((element) => element.shadowRoot && element.shadowRoot.querySelector("svg"))',
   );
 }
 
@@ -187,7 +187,7 @@ async function main(): Promise<void> {
     // README 主文档是英文，截图固定使用英文界面
     await playgroundContext.addInitScript(() => {
       try {
-        localStorage.setItem("bot-avatar-lang", "en");
+        localStorage.setItem("botchi-lang", "en");
       } catch {
         // ignore
       }

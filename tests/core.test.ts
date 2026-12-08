@@ -1,29 +1,29 @@
 import { describe, expect, it } from "vitest";
-import { botAvatarParams, botAvatarShapes, botAvatarSVG } from "../src/index";
+import { botchiParams, botchiShapes, botchiSVG } from "../src/index";
 
 const SEEDS = ["alice", "bob", "", "中文种子", "🤖🚀"];
 
 describe("determinism", () => {
   it.each(SEEDS)("derives identical params for %j", (seed) => {
-    expect(botAvatarParams(seed)).toEqual(botAvatarParams(seed));
+    expect(botchiParams(seed)).toEqual(botchiParams(seed));
   });
 
   it("keeps golden params stable", () => {
-    expect(SEEDS.map((seed) => botAvatarParams(seed))).toMatchSnapshot();
+    expect(SEEDS.map((seed) => botchiParams(seed))).toMatchSnapshot();
   });
 
   it("trims surrounding whitespace", () => {
-    expect(botAvatarParams("  alice  ")).toEqual(botAvatarParams("alice"));
+    expect(botchiParams("  alice  ")).toEqual(botchiParams("alice"));
   });
 
   it("is case sensitive", () => {
-    expect(botAvatarParams("Alice").hash).not.toBe(botAvatarParams("alice").hash);
+    expect(botchiParams("Alice").hash).not.toBe(botchiParams("alice").hash);
   });
 });
 
-describe("botAvatarSVG", () => {
+describe("botchiSVG", () => {
   it("returns a self-contained svg", () => {
-    const svg = botAvatarSVG("alice", { size: 48 });
+    const svg = botchiSVG("alice", { size: 48 });
     expect(svg.startsWith("<svg ")).toBe(true);
     expect(svg.endsWith("</svg>")).toBe(true);
     expect(svg).toContain('viewBox="0 0 200 200"');
@@ -33,31 +33,31 @@ describe("botAvatarSVG", () => {
   });
 
   it("only changes width/height when size changes", () => {
-    const small = botAvatarSVG("alice", { size: 32 });
-    const large = botAvatarSVG("alice", { size: 64 });
+    const small = botchiSVG("alice", { size: 32 });
+    const large = botchiSVG("alice", { size: 64 });
     expect(small.replace('width="32" height="32"', "")).toBe(
       large.replace('width="64" height="64"', ""),
     );
   });
 
   it("escapes the accessible label", () => {
-    const svg = botAvatarSVG('a"b&<c>');
+    const svg = botchiSVG('a"b&<c>');
     expect(svg).toContain('aria-label="a&quot;b&amp;&lt;c&gt;"');
   });
 
   it("falls back to a generic label for empty seeds", () => {
-    expect(botAvatarSVG("")).toContain('aria-label="bot avatar"');
+    expect(botchiSVG("")).toContain('aria-label="bot avatar"');
   });
 
   it("defaults to 64px", () => {
-    expect(botAvatarSVG("alice")).toContain('width="64" height="64"');
+    expect(botchiSVG("alice")).toContain('width="64" height="64"');
   });
 });
 
 describe("overrides", () => {
   it("overrides a single color channel and keeps the rest derived", () => {
-    const base = botAvatarParams("alice");
-    const patched = botAvatarParams("alice", { color: { h: 210 } });
+    const base = botchiParams("alice");
+    const patched = botchiParams("alice", { color: { h: 210 } });
     expect(patched.color.h).toBe(210);
     expect(patched.color.s).toBe(base.color.s);
     expect(patched.color.l).toBe(base.color.l);
@@ -65,7 +65,7 @@ describe("overrides", () => {
   });
 
   it("switches shape presets and resets unpatched geometry", () => {
-    const patched = botAvatarParams("alice", { shape: { id: "star" } });
+    const patched = botchiParams("alice", { shape: { id: "star" } });
     expect(patched.shape.id).toBe("star");
     expect(patched.shape.name).toBe("星");
     expect(patched.shape.family).toBe("exotic");
@@ -75,30 +75,30 @@ describe("overrides", () => {
   });
 
   it("keeps explicitly patched geometry when switching shape", () => {
-    const patched = botAvatarParams("alice", { shape: { id: "star", k: 9 } });
+    const patched = botchiParams("alice", { shape: { id: "star", k: 9 } });
     expect(patched.shape.id).toBe("star");
     expect(patched.shape.k).toBe(9);
   });
 
   it("ignores an unknown shape id", () => {
-    const base = botAvatarParams("alice");
-    const patched = botAvatarParams("alice", {
+    const base = botchiParams("alice");
+    const patched = botchiParams("alice", {
       shape: { id: "hexagon" as unknown as "star" },
     });
     expect(patched.shape.id).toBe(base.shape.id);
   });
 
   it("deep merges eye and motion groups", () => {
-    const base = botAvatarParams("alice");
-    const patched = botAvatarParams("alice", { eye: { scale: 1.4 } });
+    const base = botchiParams("alice");
+    const patched = botchiParams("alice", { eye: { scale: 1.4 } });
     expect(patched.eye.scale).toBe(1.4);
     expect(patched.eye.gap).toBe(base.eye.gap);
     expect(patched.eye.height).toBe(base.eye.height);
   });
 
   it("ignores non numeric values", () => {
-    const base = botAvatarParams("alice");
-    const patched = botAvatarParams("alice", {
+    const base = botchiParams("alice");
+    const patched = botchiParams("alice", {
       color: { h: "hot" as unknown as number },
     });
     expect(patched.color.h).toBe(base.color.h);
@@ -107,9 +107,9 @@ describe("overrides", () => {
 
 describe("shape catalog", () => {
   it("exposes 10 unique shapes with family names", () => {
-    expect(botAvatarShapes).toHaveLength(10);
-    expect(new Set(botAvatarShapes.map((shape) => shape.id)).size).toBe(10);
-    for (const shape of botAvatarShapes) {
+    expect(botchiShapes).toHaveLength(10);
+    expect(new Set(botchiShapes.map((shape) => shape.id)).size).toBe(10);
+    for (const shape of botchiShapes) {
       expect(shape.name.length).toBeGreaterThan(0);
       expect(["圆润", "花瓣", "异形"]).toContain(shape.familyName);
     }

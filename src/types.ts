@@ -1,11 +1,11 @@
 /** 形状族：决定形状被抽中的权重分类。 */
-export type BotAvatarShapeFamily = "soft" | "petal" | "exotic";
+export type BotchiShapeFamily = "soft" | "petal" | "exotic";
 
 /** 形状的几何类型：blob 用极坐标调制，circles 用圆组合，path 用固定路径。 */
-export type BotAvatarShapeType = "blob" | "circles" | "path";
+export type BotchiShapeType = "blob" | "circles" | "path";
 
 /** 内置形状 id。 */
-export type BotAvatarShapeId =
+export type BotchiShapeId =
   | "circle"
   | "squircle"
   | "oval"
@@ -18,18 +18,18 @@ export type BotAvatarShapeId =
   | "spark";
 
 /** 形状目录条目。 */
-export interface BotAvatarShapeInfo {
-  id: BotAvatarShapeId;
+export interface BotchiShapeInfo {
+  id: BotchiShapeId;
   /** 中文形状名（如「圆」「心」）。 */
   name: string;
-  type: BotAvatarShapeType;
-  family: BotAvatarShapeFamily;
+  type: BotchiShapeType;
+  family: BotchiShapeFamily;
   /** 中文族名（如「圆润」「花瓣」「异形」）。 */
   familyName: string;
 }
 
 /** 由 seed 推导出的完整形状参数。 */
-export interface BotAvatarShape extends BotAvatarShapeInfo {
+export interface BotchiShape extends BotchiShapeInfo {
   /** 瓣数，仅 blob 系有效。 */
   k: number;
   /** 轮廓起伏，仅 blob 系有效。 */
@@ -42,7 +42,7 @@ export interface BotAvatarShape extends BotAvatarShapeInfo {
   rot: number;
 }
 
-export interface BotAvatarColor {
+export interface BotchiColor {
   /** 色相 0~360。 */
   h: number;
   /** 饱和度百分比。 */
@@ -55,7 +55,7 @@ export interface BotAvatarColor {
   css: string;
 }
 
-export interface BotAvatarEye {
+export interface BotchiEye {
   /** 眼睛大小系数，1 = 默认 15×21。 */
   scale: number;
   /** 双眼间距系数。 */
@@ -64,7 +64,7 @@ export interface BotAvatarEye {
   height: number;
 }
 
-export interface BotAvatarMotion {
+export interface BotchiMotion {
   /** 呼吸周期（秒）。 */
   breath: number;
   /** 眨眼周期（秒）。 */
@@ -83,28 +83,28 @@ export interface BotAvatarMotion {
   gaze: number;
 }
 
-export interface BotAvatarParams {
+export interface BotchiParams {
   seed: string;
   hash: number;
-  color: BotAvatarColor;
-  shape: BotAvatarShape;
-  eye: BotAvatarEye;
-  motion: BotAvatarMotion;
+  color: BotchiColor;
+  shape: BotchiShape;
+  eye: BotchiEye;
+  motion: BotchiMotion;
 }
 
 /** 部分参数覆盖：只替换写了的字段，其余仍由 seed 推导。 */
-export interface BotAvatarOverrides {
-  color?: Partial<Pick<BotAvatarColor, "h" | "s" | "l">>;
-  shape?: Partial<Pick<BotAvatarShape, "id" | "k" | "amp" | "r" | "sx" | "rot">>;
-  eye?: Partial<BotAvatarEye>;
-  motion?: Partial<BotAvatarMotion>;
+export interface BotchiOverrides {
+  color?: Partial<Pick<BotchiColor, "h" | "s" | "l">>;
+  shape?: Partial<Pick<BotchiShape, "id" | "k" | "amp" | "r" | "sx" | "rot">>;
+  eye?: Partial<BotchiEye>;
+  motion?: Partial<BotchiMotion>;
 }
 
-export interface BotAvatarOptions {
+export interface BotchiOptions {
   /** SVG 宽高（像素），默认 64。只影响呈现，不参与推导。 */
   size?: number;
   /** aria-label 内容，默认同 seed。 */
   label?: string;
   /** 参数覆盖。 */
-  overrides?: BotAvatarOverrides;
+  overrides?: BotchiOverrides;
 }

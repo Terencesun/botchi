@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="https://cdn.jsdelivr.net/gh/Terencesun/bot-avatar@master/docs/images/hero.png" alt="bot-avatar — deterministic 2D bot avatars from any string" width="100%" />
+<img src="https://cdn.jsdelivr.net/gh/Terencesun/botchi@master/docs/images/hero.png" alt="botchi — deterministic 2D bot avatars from any string" width="100%" />
 
-# bot-avatar
+# botchi
 
 **Any string becomes a deterministic 2D bot avatar.** No uploads, no network calls, no dependencies.
 
-[![npm version](https://img.shields.io/npm/v/bot-avatar.svg)](https://www.npmjs.com/package/bot-avatar)
-[![CI](https://github.com/Terencesun/bot-avatar/actions/workflows/ci.yml/badge.svg)](https://github.com/Terencesun/bot-avatar/actions/workflows/ci.yml)
-[![license](https://img.shields.io/npm/l/bot-avatar.svg)](./LICENSE)
+[![npm version](https://img.shields.io/npm/v/botchi.svg)](https://www.npmjs.com/package/botchi)
+[![CI](https://github.com/Terencesun/botchi/actions/workflows/ci.yml/badge.svg)](https://github.com/Terencesun/botchi/actions/workflows/ci.yml)
+[![license](https://img.shields.io/npm/l/botchi.svg)](./LICENSE)
 
-[Live playground](https://terencesun.github.io/bot-avatar/) · [中文说明](./README.zh-CN.md)
+[Live playground](https://terencesun.github.io/botchi/) · [中文说明](./README.zh-CN.md)
 
 </div>
 
@@ -24,7 +24,7 @@
 
 - **Deterministic.** The same string always yields the same face — stable across reloads, servers and sessions.
 - **Zero dependencies.** A tiny, fully typed package (ESM + CJS) with nothing to audit and nothing to keep updated.
-- **Works everywhere.** Pure functions emit static SVG strings for SSR, emails and `<img>`; a `<bot-avatar>` web component renders animated avatars in the browser.
+- **Works everywhere.** Pure functions emit static SVG strings for SSR, emails and `<img>`; a `<bot-chi>` web component renders animated avatars in the browser.
 - **SSR safe.** Importing the core never touches `HTMLElement`, `window` or `document`.
 - **Fully tweakable.** Every derived numeric value, plus the shape id, can be overridden per seed.
 - **No uploads.** Avatars are generated from text, so there is no image storage, no moderation and no privacy surface.
@@ -32,9 +32,9 @@
 ## Install
 
 ```bash
-npm install bot-avatar
-# pnpm add bot-avatar
-# yarn add bot-avatar
+npm install botchi
+# pnpm add botchi
+# yarn add botchi
 ```
 
 ## Quick start
@@ -42,31 +42,31 @@ npm install bot-avatar
 ### Animated web component
 
 ```html
-<script type="module" src="https://esm.sh/bot-avatar/element"></script>
+<script type="module" src="https://esm.sh/botchi/element"></script>
 
-<bot-avatar seed="alice" size="64"></bot-avatar>
-<bot-avatar seed="user_1024" size="96"></bot-avatar>
+<bot-chi seed="alice" size="64"></bot-chi>
+<bot-chi seed="user_1024" size="96"></bot-chi>
 ```
 
 Or with a bundler:
 
 ```js
-import "bot-avatar/element";
+import "botchi/element";
 
-const avatar = document.createElement("bot-avatar");
+const avatar = document.createElement("bot-chi");
 avatar.setAttribute("seed", "alice");
 avatar.setAttribute("size", "64");
 document.body.append(avatar);
 ```
 
-The element is registered automatically on import. `defineBotAvatar("my-avatar")` lets you register it under a custom tag, and repeated calls are safe.
+The element is registered automatically on import. `defineBotchi("my-avatar")` lets you register it under a custom tag, and repeated calls are safe.
 
 ### Static SVG (SSR, email, `<img>`)
 
 ```js
-import { botAvatarSVG } from "bot-avatar";
+import { botchiSVG } from "botchi";
 
-const svg = botAvatarSVG("alice", { size: 64 });
+const svg = botchiSVG("alice", { size: 64 });
 // => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="64" …>…</svg>'
 ```
 
@@ -75,23 +75,23 @@ Works in Node, Deno, Bun and edge runtimes — no DOM required.
 ### React
 
 ```jsx
-import { botAvatarSVG } from "bot-avatar";
+import { botchiSVG } from "botchi";
 
-function BotAvatar({ seed, size = 64 }) {
+function Botchi({ seed, size = 64 }) {
   return (
     <span
       style={{ display: "inline-block", width: size, height: size, lineHeight: 0 }}
-      dangerouslySetInnerHTML={{ __html: botAvatarSVG(seed, { size }) }}
+      dangerouslySetInnerHTML={{ __html: botchiSVG(seed, { size }) }}
     />
   );
 }
 ```
 
-Prefer animations in React? Import `bot-avatar/element` once and render `<bot-avatar seed={seed} size={size} />`.
+Prefer animations in React? Import `botchi/element` once and render `<bot-chi seed={seed} size={size} />`.
 
 ## API
 
-### `botAvatarSVG(seed, options?)`
+### `botchiSVG(seed, options?)`
 
 Returns a static SVG string. No scripts, no animation — safe for SSR, email templates, or a data URI in `img.src`.
 
@@ -102,7 +102,7 @@ Returns a static SVG string. No scripts, no animation — safe for SSR, email te
 | `options.label` | `string` | same as `seed` | Content of `aria-label`. |
 | `options.overrides` | `object` | — | Partial parameter overrides, see below. |
 
-### `botAvatarParams(seed, overrides?)`
+### `botchiParams(seed, overrides?)`
 
 Returns every parameter derived from the seed. Handy for debug panels, snapshots or business logic.
 
@@ -123,47 +123,47 @@ Returns every parameter derived from the seed. Handy for debug panels, snapshots
 }
 ```
 
-### `botAvatarShapes`
+### `botchiShapes`
 
 The shape catalog, useful for building pickers without hardcoding ids.
 
 ```js
-import { botAvatarShapes } from "bot-avatar";
+import { botchiShapes } from "botchi";
 // [{ id, name, type, family, familyName }, …]
 ```
 
-### `<bot-avatar>`
+### `<bot-chi>`
 
 | Attribute | Default | Description |
 | --- | --- | --- |
 | `seed` | `""` | The input string. |
-| `size` | `64` | Pixel size, applied as the `--ba-size` CSS variable; external `width`/`height` win. |
+| `size` | `64` | Pixel size, applied as the `--bc-size` CSS variable; external `width`/`height` win. |
 | `label` | same as `seed` | Accessible label, written to `aria-label`. An `aria-label` you set yourself is preserved. |
 | `overrides` | — | JSON string of overrides. The `el.overrides` property accepts and returns a plain object. |
 
 The element renders into Shadow DOM, so styles are isolated, and the host automatically gets `role="img"`.
 
 ```html
-<bot-avatar
+<bot-chi
   seed="alice"
   size="64"
   overrides='{"shape":{"id":"star"},"color":{"h":210}}'
-></bot-avatar>
+></bot-chi>
 ```
 
 ```js
-document.querySelector("bot-avatar").overrides = { motion: { hop: 4 } };
+document.querySelector("bot-chi").overrides = { motion: { hop: 4 } };
 ```
 
-### `BotAvatarElement` and `defineBotAvatar(tagName?)`
+### `BotchiElement` and `defineBotchi(tagName?)`
 
-Exported from `bot-avatar/element` for manual registration or subclassing:
+Exported from `botchi/element` for manual registration or subclassing:
 
 ```js
-import { BotAvatarElement, defineBotAvatar } from "bot-avatar/element";
+import { BotchiElement, defineBotchi } from "botchi/element";
 
-defineBotAvatar("fancy-avatar");
-// customElements.define("other-avatar", BotAvatarElement);
+defineBotchi("fancy-avatar");
+// customElements.define("other-avatar", BotchiElement);
 ```
 
 ## Overrides
@@ -171,7 +171,7 @@ defineBotAvatar("fancy-avatar");
 `overrides` is a partial copy of the derived parameters. Only the fields you pass are replaced; everything else keeps following the seed. Merging is shallow per group, unknown fields are ignored, and non-numeric values are dropped. `shape.id` must be one of the ten built-in shapes. Switching `shape.id` resets any geometry field you did not patch to the new shape's preset.
 
 ```js
-botAvatarSVG("alice", {
+botchiSVG("alice", {
   overrides: {
     shape: { id: "star", rot: 12 },
     color: { h: 210, s: 80, l: 60 },
@@ -196,7 +196,7 @@ botAvatarSVG("alice", {
 | `motion` | `breath`, `blink`, `delay`, `sway`, `swayDur`, `hop`, `hopDelay`, `gaze` | Animation periods and phases in seconds (degrees for `sway`) |
 
 <div align="center">
-<img src="https://cdn.jsdelivr.net/gh/Terencesun/bot-avatar@master/docs/images/params.png" alt="Parameter panel with overridden fields highlighted" width="300" />
+<img src="https://cdn.jsdelivr.net/gh/Terencesun/botchi@master/docs/images/params.png" alt="Parameter panel with overridden fields highlighted" width="300" />
 </div>
 
 The same seed with the same overrides is the only reproducible combination.
@@ -206,7 +206,7 @@ The same seed with the same overrides is the only reproducible combination.
 `size` is purely presentational — it never enters the derivation.
 
 <div align="center">
-<img src="https://cdn.jsdelivr.net/gh/Terencesun/bot-avatar@master/docs/images/sizes.png" alt="The same avatar rendered at 32, 72, 128 and 240 pixels" width="640" />
+<img src="https://cdn.jsdelivr.net/gh/Terencesun/botchi@master/docs/images/sizes.png" alt="The same avatar rendered at 32, 72, 128 and 240 pixels" width="640" />
 </div>
 
 ## A wall of seeds
@@ -214,7 +214,7 @@ The same seed with the same overrides is the only reproducible combination.
 Each cell below is a different seed; the motion periods and phases differ too, so they never move in lockstep.
 
 <div align="center">
-<img src="https://cdn.jsdelivr.net/gh/Terencesun/bot-avatar@master/docs/images/gallery.gif" alt="Animated wall of 16 deterministic bot avatars" width="720" />
+<img src="https://cdn.jsdelivr.net/gh/Terencesun/botchi@master/docs/images/gallery.gif" alt="Animated wall of 16 deterministic bot avatars" width="720" />
 </div>
 
 ## How it works
@@ -250,7 +250,7 @@ Periods, amplitudes and phases are derived from the seed, so avatars never move 
 ## Playground
 
 <div align="center">
-<img src="https://cdn.jsdelivr.net/gh/Terencesun/bot-avatar@master/docs/images/playground.png" alt="The bot-avatar playground" width="900" />
+<img src="https://cdn.jsdelivr.net/gh/Terencesun/botchi@master/docs/images/playground.png" alt="The botchi playground" width="900" />
 </div>
 
 Run it locally:
@@ -262,8 +262,8 @@ pnpm dev          # http://localhost:5173
 
 ## Browser support
 
-- `bot-avatar/element` needs `customElements`, Shadow DOM and CSS custom properties on top of ES2020 syntax: Chrome 80+, Safari 13.1+, Firefox 72+
-- `bot-avatar` (core) has no DOM requirements and runs wherever ES2020 does (Node 18+ per `engines`)
+- `botchi/element` needs `customElements`, Shadow DOM and CSS custom properties on top of ES2020 syntax: Chrome 80+, Safari 13.1+, Firefox 72+
+- `botchi` (core) has no DOM requirements and runs wherever ES2020 does (Node 18+ per `engines`)
 - Static SVG contains no scripts, so it can be embedded in emails and third-party pages
 
 ## Known limits

@@ -6,8 +6,8 @@
     "lib": ["ES2020", "DOM", "DOM.Iterable"],
     "types": ["node"],
     "paths": {
-      "bot-avatar": ["./src/index.ts"],
-      "bot-avatar/element": ["./src/element.ts"]
+      "botchi": ["./src/index.ts"],
+      "botchi/element": ["./src/element.ts"]
     },
     "strict": true,
     "noUncheckedIndexedAccess": true,

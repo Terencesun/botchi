@@ -1,11 +1,11 @@
-import { botAvatarParams, renderBotAvatarSVG } from "./core";
-import type { BotAvatarOverrides } from "./types";
+import { botchiParams, renderBotchiSVG } from "./core";
+import type { BotchiOverrides } from "./types";
 
 const STYLE = `
 :host {
   display: inline-block;
-  width: var(--ba-size, 64px);
-  height: var(--ba-size, 64px);
+  width: var(--bc-size, 64px);
+  height: var(--bc-size, 64px);
   line-height: 0;
   vertical-align: middle;
   user-select: none;
@@ -13,32 +13,32 @@ const STYLE = `
 }
 :host([hidden]) { display: none; }
 svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.ba-hop { animation: ba-hop var(--ba-hop, 11s) ease-in-out var(--ba-hop-delay, 0s) infinite; }
-.ba-sway { animation: ba-sway var(--ba-sway-dur, 6s) ease-in-out var(--ba-delay, 0s) infinite; }
-.ba-fig { animation: ba-breathe var(--ba-breath, 4s) ease-in-out var(--ba-delay, 0s) infinite alternate; }
-.ba-eyes { animation: ba-blink var(--ba-blink, 6s) linear var(--ba-delay, 0s) infinite; }
-.ba-look { animation: ba-gaze var(--ba-gaze, 9s) ease-in-out var(--ba-delay, 0s) infinite; transition: transform 0.2s ease-out; }
-:host(.is-tracking) .ba-look { animation: none; }
-@keyframes ba-breathe {
+.bc-hop { animation: bc-hop var(--bc-hop, 11s) ease-in-out var(--bc-hop-delay, 0s) infinite; }
+.bc-sway { animation: bc-sway var(--bc-sway-dur, 6s) ease-in-out var(--bc-delay, 0s) infinite; }
+.bc-fig { animation: bc-breathe var(--bc-breath, 4s) ease-in-out var(--bc-delay, 0s) infinite alternate; }
+.bc-eyes { animation: bc-blink var(--bc-blink, 6s) linear var(--bc-delay, 0s) infinite; }
+.bc-look { animation: bc-gaze var(--bc-gaze, 9s) ease-in-out var(--bc-delay, 0s) infinite; transition: transform 0.2s ease-out; }
+:host(.is-tracking) .bc-look { animation: none; }
+@keyframes bc-breathe {
   from { transform: translateY(0); }
   to { transform: translateY(2.4px); }
 }
-@keyframes ba-sway {
-  0%, 100% { transform: rotate(calc(var(--ba-sway, 1.2deg) * -1)); }
-  50% { transform: rotate(var(--ba-sway, 1.2deg)); }
+@keyframes bc-sway {
+  0%, 100% { transform: rotate(calc(var(--bc-sway, 1.2deg) * -1)); }
+  50% { transform: rotate(var(--bc-sway, 1.2deg)); }
 }
-@keyframes ba-hop {
+@keyframes bc-hop {
   0%, 86%, 100% { transform: translateY(0) scale(1, 1); }
   89% { transform: translateY(1.5px) scale(1.03, 0.97); }
   93% { transform: translateY(-7px) scale(0.97, 1.04); }
   96% { transform: translateY(0) scale(1.01, 0.99); }
 }
-@keyframes ba-blink {
+@keyframes bc-blink {
   0%, 82%, 88%, 100% { transform: scaleY(1); }
   84%, 86% { transform: scaleY(0.08); }
   92%, 95% { transform: scaleY(0.08); }
 }
-@keyframes ba-gaze {
+@keyframes bc-gaze {
   0%, 64%, 100% { transform: translate(0, 0); }
   12% { transform: translate(-3.4px, 1px); }
   28% { transform: translate(3.6px, -0.9px); }
@@ -46,8 +46,8 @@ svg { display: block; width: 100%; height: 100%; overflow: visible; }
   54% { transform: translate(-1.9px, -0.5px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ba-hop, .ba-sway, .ba-fig, .ba-eyes, .ba-look { animation: none; }
-  .ba-look { transition: none; }
+  .bc-hop, .bc-sway, .bc-fig, .bc-eyes, .bc-look { animation: none; }
+  .bc-look { transition: none; }
 }
 `;
 
@@ -58,7 +58,7 @@ const HTMLElementBase: typeof HTMLElement =
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const round = (value: number) => Math.round(value * 100) / 100;
 
-export class BotAvatarElement extends HTMLElementBase {
+export class BotchiElement extends HTMLElementBase {
   #onMove: ((event: PointerEvent) => void) | null = null;
   #lastLabel: string | null = null;
 
@@ -67,11 +67,11 @@ export class BotAvatarElement extends HTMLElementBase {
   }
 
   /** 参数覆盖对象，等价于读写 overrides 属性里的 JSON。 */
-  get overrides(): BotAvatarOverrides {
+  get overrides(): BotchiOverrides {
     return this.#readOverrides() ?? {};
   }
 
-  set overrides(value: BotAvatarOverrides | null | undefined) {
+  set overrides(value: BotchiOverrides | null | undefined) {
     if (value == null || (typeof value === "object" && Object.keys(value).length === 0)) {
       this.removeAttribute("overrides");
     } else {
@@ -79,12 +79,12 @@ export class BotAvatarElement extends HTMLElementBase {
     }
   }
 
-  #readOverrides(): BotAvatarOverrides | null {
+  #readOverrides(): BotchiOverrides | null {
     const raw = this.getAttribute("overrides");
     if (!raw) return null;
     try {
       const parsed: unknown = JSON.parse(raw);
-      return parsed && typeof parsed === "object" ? (parsed as BotAvatarOverrides) : null;
+      return parsed && typeof parsed === "object" ? (parsed as BotchiOverrides) : null;
     } catch {
       return null;
     }
@@ -107,20 +107,20 @@ export class BotAvatarElement extends HTMLElementBase {
     const seed = this.getAttribute("seed") || "";
     const size = Number(this.getAttribute("size")) || 64;
     const label = this.getAttribute("label") || seed || "bot avatar";
-    const params = botAvatarParams(seed, this.#readOverrides());
+    const params = botchiParams(seed, this.#readOverrides());
 
     const root = this.shadowRoot ?? this.attachShadow({ mode: "open" });
-    root.innerHTML = `<style>${STYLE}</style>${renderBotAvatarSVG(params, size, label)}`;
+    root.innerHTML = `<style>${STYLE}</style>${renderBotchiSVG(params, size, label)}`;
 
-    this.style.setProperty("--ba-size", `${size}px`);
-    this.style.setProperty("--ba-breath", `${params.motion.breath}s`);
-    this.style.setProperty("--ba-blink", `${params.motion.blink}s`);
-    this.style.setProperty("--ba-delay", `-${params.motion.delay}s`);
-    this.style.setProperty("--ba-sway", `${params.motion.sway}deg`);
-    this.style.setProperty("--ba-sway-dur", `${params.motion.swayDur}s`);
-    this.style.setProperty("--ba-hop", `${params.motion.hop}s`);
-    this.style.setProperty("--ba-hop-delay", `-${params.motion.hopDelay}s`);
-    this.style.setProperty("--ba-gaze", `${params.motion.gaze}s`);
+    this.style.setProperty("--bc-size", `${size}px`);
+    this.style.setProperty("--bc-breath", `${params.motion.breath}s`);
+    this.style.setProperty("--bc-blink", `${params.motion.blink}s`);
+    this.style.setProperty("--bc-delay", `-${params.motion.delay}s`);
+    this.style.setProperty("--bc-sway", `${params.motion.sway}deg`);
+    this.style.setProperty("--bc-sway-dur", `${params.motion.swayDur}s`);
+    this.style.setProperty("--bc-hop", `${params.motion.hop}s`);
+    this.style.setProperty("--bc-hop-delay", `-${params.motion.hopDelay}s`);
+    this.style.setProperty("--bc-gaze", `${params.motion.gaze}s`);
 
     if (!this.hasAttribute("role")) this.setAttribute("role", "img");
     // 只在没有手动设置、或仍是上一次自动值时更新，避免覆盖使用方的 aria-label
@@ -137,7 +137,7 @@ export class BotAvatarElement extends HTMLElementBase {
     // 视线跟随整个页面：指针在视口内任意位置移动都会触发，位移按视口尺寸归一化
     const onMove = (event: PointerEvent) => {
       this.classList.add("is-tracking");
-      const look = this.shadowRoot?.querySelector(".ba-look");
+      const look = this.shadowRoot?.querySelector(".bc-look");
       if (!look) return;
       const rect = this.getBoundingClientRect();
       const halfW = Math.max(window.innerWidth / 2, 1);
@@ -160,11 +160,11 @@ export class BotAvatarElement extends HTMLElementBase {
 }
 
 /** 注册自定义元素；重复调用或在非浏览器环境调用都安全。返回是否已注册。 */
-export function defineBotAvatar(tagName = "bot-avatar"): boolean {
+export function defineBotchi(tagName = "bot-chi"): boolean {
   if (typeof window === "undefined" || !window.customElements) return false;
   if (window.customElements.get(tagName)) return true;
-  window.customElements.define(tagName, BotAvatarElement);
+  window.customElements.define(tagName, BotchiElement);
   return true;
 }
 
-defineBotAvatar();
+defineBotchi();

@@ -1,15 +1,15 @@
 import type {
-  BotAvatarColor,
-  BotAvatarEye,
-  BotAvatarMotion,
-  BotAvatarOptions,
-  BotAvatarOverrides,
-  BotAvatarParams,
-  BotAvatarShape,
-  BotAvatarShapeFamily,
-  BotAvatarShapeId,
-  BotAvatarShapeInfo,
-  BotAvatarShapeType,
+  BotchiColor,
+  BotchiEye,
+  BotchiMotion,
+  BotchiOptions,
+  BotchiOverrides,
+  BotchiParams,
+  BotchiShape,
+  BotchiShapeFamily,
+  BotchiShapeId,
+  BotchiShapeInfo,
+  BotchiShapeType,
 } from "./types";
 
 const CENTER = 100;
@@ -86,8 +86,8 @@ const PALETTE: PaletteEntry[] = [
 
 interface ShapePreset {
   name: string;
-  family: BotAvatarShapeFamily;
-  type: BotAvatarShapeType;
+  family: BotchiShapeFamily;
+  type: BotchiShapeType;
   k?: number;
   amp?: number;
   r?: number;
@@ -97,7 +97,7 @@ interface ShapePreset {
   list?: Array<{ x: number; y: number; r: number }>;
 }
 
-const SHAPES: Record<BotAvatarShapeId, ShapePreset> = {
+const SHAPES: Record<BotchiShapeId, ShapePreset> = {
   circle: { name: "圆", family: "soft", type: "blob", k: 0, amp: 0, r: 0.94, rot: 0 },
   squircle: { name: "圆角方", family: "soft", type: "blob", k: 4, amp: 0.09, r: 0.86, rot: -14 },
   oval: {
@@ -148,16 +148,16 @@ const SHAPES: Record<BotAvatarShapeId, ShapePreset> = {
   spark: { name: "火花", family: "exotic", type: "blob", k: 4, amp: 0.3, r: 0.88, rot: 0 },
 };
 
-const FAMILY_NAMES: Record<BotAvatarShapeFamily, string> = {
+const FAMILY_NAMES: Record<BotchiShapeFamily, string> = {
   soft: "圆润",
   petal: "花瓣",
   exotic: "异形",
 };
 
-const SHAPE_IDS = Object.keys(SHAPES) as BotAvatarShapeId[];
+const SHAPE_IDS = Object.keys(SHAPES) as BotchiShapeId[];
 
 /** 形状目录：供外部（如 playground）生成选择器。 */
-export const botAvatarShapes: BotAvatarShapeInfo[] = SHAPE_IDS.map((id) => ({
+export const botchiShapes: BotchiShapeInfo[] = SHAPE_IDS.map((id) => ({
   id,
   name: SHAPES[id].name,
   type: SHAPES[id].type,
@@ -165,7 +165,7 @@ export const botAvatarShapes: BotAvatarShapeInfo[] = SHAPE_IDS.map((id) => ({
   familyName: FAMILY_NAMES[SHAPES[id].family],
 }));
 
-const isShapeId = (value: unknown): value is BotAvatarShapeId =>
+const isShapeId = (value: unknown): value is BotchiShapeId =>
   typeof value === "string" && value in SHAPES;
 
 /* ---------- 形状几何 ---------- */
@@ -193,7 +193,7 @@ function blobPath(k: number, amp: number, R: number): string {
   return `${d}Z`;
 }
 
-function shapeMarkup(shape: BotAvatarShape): string {
+function shapeMarkup(shape: BotchiShape): string {
   const transform =
     `rotate(${round(shape.rot)} 100 100) ` +
     `translate(100 100) scale(${round(shape.sx)} 1) translate(-100 -100)`;
@@ -210,7 +210,7 @@ function shapeMarkup(shape: BotAvatarShape): string {
   return `<path transform="${transform}" d="${preset.d ?? ""}"/>`;
 }
 
-function eyesMarkup(eye: BotAvatarEye): string {
+function eyesMarkup(eye: BotchiEye): string {
   const w = 15 * eye.scale;
   const h = 21 * eye.scale;
   const gap = 11 * eye.gap;
@@ -223,17 +223,17 @@ function eyesMarkup(eye: BotAvatarEye): string {
     `<rect x="${round(x)}" y="${round(top)}" width="${round(w)}" height="${round(h)}" rx="${round(w / 2)}" fill="${INK}"/>`;
 
   return (
-    `<g class="ba-eyes" style="transform-origin:${CENTER}px ${round(cy)}px">` +
-    `<g class="ba-look">${rect(left)}${rect(right)}</g>` +
+    `<g class="bc-eyes" style="transform-origin:${CENTER}px ${round(cy)}px">` +
+    `<g class="bc-look">${rect(left)}${rect(right)}</g>` +
     `</g>`
   );
 }
 
-function figureMarkup(params: BotAvatarParams): string {
+function figureMarkup(params: BotchiParams): string {
   return (
-    `<g class="ba-hop" style="transform-origin:100px 178px">` +
-    `<g class="ba-sway" style="transform-origin:100px 152px">` +
-    `<g class="ba-fig" style="transform-origin:100px 152px" fill="${params.color.css}">` +
+    `<g class="bc-hop" style="transform-origin:100px 178px">` +
+    `<g class="bc-sway" style="transform-origin:100px 152px">` +
+    `<g class="bc-fig" style="transform-origin:100px 152px" fill="${params.color.css}">` +
     shapeMarkup(params.shape) +
     eyesMarkup(params.eye) +
     `</g></g></g>`
@@ -241,7 +241,7 @@ function figureMarkup(params: BotAvatarParams): string {
 }
 
 /** 内部渲染入口：把已推导好的参数渲染成 SVG 字符串，供元素与公开函数共用。 */
-export function renderBotAvatarSVG(params: BotAvatarParams, size: number, label: string): string {
+export function renderBotchiSVG(params: BotchiParams, size: number, label: string): string {
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="${size}" height="${size}" ` +
     `role="img" aria-label="${escapeAttr(label)}">${figureMarkup(params)}</svg>`
@@ -277,13 +277,10 @@ function pickNumbers<T extends object>(
   return out;
 }
 
-function applyOverrides(
-  base: BotAvatarParams,
-  overrides?: BotAvatarOverrides | null,
-): BotAvatarParams {
+function applyOverrides(base: BotchiParams, overrides?: BotchiOverrides | null): BotchiParams {
   if (!overrides || typeof overrides !== "object") return base;
 
-  const color: BotAvatarColor = pickNumbers(base.color, overrides.color, NUMERIC_KEYS.color);
+  const color: BotchiColor = pickNumbers(base.color, overrides.color, NUMERIC_KEYS.color);
   color.h = Math.round(color.h);
   color.s = Math.round(color.s);
   color.l = Math.round(color.l);
@@ -313,8 +310,8 @@ function applyOverrides(
     ...base,
     color,
     shape,
-    eye: pickNumbers(base.eye, overrides.eye, NUMERIC_KEYS.eye) as BotAvatarEye,
-    motion: pickNumbers(base.motion, overrides.motion, NUMERIC_KEYS.motion) as BotAvatarMotion,
+    eye: pickNumbers(base.eye, overrides.eye, NUMERIC_KEYS.eye) as BotchiEye,
+    motion: pickNumbers(base.motion, overrides.motion, NUMERIC_KEYS.motion) as BotchiMotion,
   };
 }
 
@@ -322,10 +319,7 @@ function applyOverrides(
  * 由 seed 推导参数；传入 overrides 时用覆盖值替换对应字段。
  * overrides 是部分对象，例如 { color: { h: 210 }, shape: { id: "star" } }。
  */
-export function botAvatarParams(
-  input: unknown,
-  overrides?: BotAvatarOverrides | null,
-): BotAvatarParams {
+export function botchiParams(input: unknown, overrides?: BotchiOverrides | null): BotchiParams {
   const seed = normalizeSeed(input);
   const hash = cyrb53(seed);
   const rng = mulberry32(hash);
@@ -335,7 +329,7 @@ export function botAvatarParams(
   const h = clamp(base.h + (rng() * 2 - 1) * 12, 0, 360);
   const s = clamp(base.s + (rng() * 2 - 1) * 4, 38, 84);
   const l = clamp(base.l + (rng() * 2 - 1) * 3, 50, 68);
-  const color: BotAvatarColor = {
+  const color: BotchiColor = {
     h: Math.round(h),
     s: Math.round(s),
     l: Math.round(l),
@@ -345,7 +339,7 @@ export function botAvatarParams(
 
   // 形状：圆润 50% / 花瓣 30% / 异形 20%
   const roll = rng();
-  const family: BotAvatarShapeFamily = roll < 0.5 ? "soft" : roll < 0.8 ? "petal" : "exotic";
+  const family: BotchiShapeFamily = roll < 0.5 ? "soft" : roll < 0.8 ? "petal" : "exotic";
   const pool = SHAPE_IDS.filter((id) => SHAPES[id].family === family);
   const id = pool[Math.floor(rng() * pool.length)] ?? "circle";
   const preset = SHAPES[id];
@@ -355,7 +349,7 @@ export function botAvatarParams(
   const sx = (preset.sx || 1) * (0.96 + rng() * 0.08);
   const rot = (preset.rot || 0) + (rng() * 2 - 1) * 7;
 
-  const shape: BotAvatarShape = {
+  const shape: BotchiShape = {
     id,
     name: preset.name,
     family,
@@ -368,13 +362,13 @@ export function botAvatarParams(
     rot: Math.round(rot),
   };
 
-  const eye: BotAvatarEye = {
+  const eye: BotchiEye = {
     scale: round(0.9 + rng() * 0.25),
     gap: round(0.88 + rng() * 0.34),
     height: Math.round(-6 + rng() * 14),
   };
 
-  const motion: BotAvatarMotion = {
+  const motion: BotchiMotion = {
     breath: round(3.2 + rng() * 1.8),
     blink: round(4.5 + rng() * 4),
     delay: round(rng() * 5),
@@ -391,9 +385,9 @@ export function botAvatarParams(
 /* ---------- 公开：静态 SVG ---------- */
 
 /** 返回静态 SVG 字符串，可用于 SSR、邮件模板或 <img> 的 src。 */
-export function botAvatarSVG(seed: unknown, options: BotAvatarOptions = {}): string {
-  const params = botAvatarParams(seed, options.overrides);
+export function botchiSVG(seed: unknown, options: BotchiOptions = {}): string {
+  const params = botchiParams(seed, options.overrides);
   const size = Number(options.size) > 0 ? Number(options.size) : 64;
   const label = options.label != null ? options.label : params.seed || "bot avatar";
-  return renderBotAvatarSVG(params, size, label);
+  return renderBotchiSVG(params, size, label);
 }
