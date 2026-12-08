@@ -1,6 +1,6 @@
 {
   "name": "bot-avatar",
-  "version": "0.1.0",
+  "version": "0.1.0-alpha.1",
   "description": "Deterministic 2D bot avatars from any string. Zero dependencies, SSR-safe SVG plus an animated <bot-avatar> web component.",
   "keywords": [
     "avatar",
