@@ -1,5 +1,5 @@
 {
-  "name": "botchi",
+  "name": "@terencesun/botchi",
   "version": "0.1.0-alpha.1",
   "description": "Deterministic 2D bot avatars from any string. Zero dependencies, SSR-safe SVG plus an animated <bot-chi> web component.",
   "keywords": [
@@ -25,6 +25,9 @@
     "url": "https://github.com/Terencesun/botchi/issues"
   },
   "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
   "sideEffects": [
     "./dist/element.js",
     "./dist/element.cjs"

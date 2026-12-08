@@ -1,4 +1,4 @@
-import { defineBotchi } from "botchi/element";
+import { defineBotchi } from "@terencesun/botchi/element";
 
 // 显式注册，避免纯副作用 import 在构建时被 tree-shaking 删除
 defineBotchi();

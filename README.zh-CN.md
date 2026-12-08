@@ -6,9 +6,9 @@
 
 **把任意字符串确定性地变成一个 2D Bot 头像。** 无需上传、不发请求、零依赖。
 
-[![npm version](https://img.shields.io/npm/v/botchi.svg)](https://www.npmjs.com/package/botchi)
+[![npm version](https://img.shields.io/npm/v/@terencesun/botchi.svg)](https://www.npmjs.com/package/@terencesun/botchi)
 [![CI](https://github.com/Terencesun/botchi/actions/workflows/ci.yml/badge.svg)](https://github.com/Terencesun/botchi/actions/workflows/ci.yml)
-[![license](https://img.shields.io/npm/l/botchi.svg)](./LICENSE)
+[![license](https://img.shields.io/npm/l/@terencesun/botchi.svg)](./LICENSE)
 
 [在线 Playground](https://terencesun.github.io/botchi/) · [English](./README.md)
 
@@ -32,9 +32,9 @@
 ## 安装
 
 ```bash
-npm install botchi
-# pnpm add botchi
-# yarn add botchi
+npm install @terencesun/botchi
+# pnpm add @terencesun/botchi
+# yarn add @terencesun/botchi
 ```
 
 ## 快速开始
@@ -42,7 +42,7 @@ npm install botchi
 ### 带动效的自定义元素
 
 ```html
-<script type="module" src="https://esm.sh/botchi/element"></script>
+<script type="module" src="https://esm.sh/@terencesun/botchi/element"></script>
 
 <bot-chi seed="alice" size="64"></bot-chi>
 <bot-chi seed="user_1024" size="96"></bot-chi>
@@ -51,7 +51,7 @@ npm install botchi
 配合打包器时：
 
 ```js
-import "botchi/element";
+import "@terencesun/botchi/element";
 
 const avatar = document.createElement("bot-chi");
 avatar.setAttribute("seed", "alice");
@@ -64,7 +64,7 @@ document.body.append(avatar);
 ### 静态 SVG（SSR / 邮件 / `<img>`）
 
 ```js
-import { botchiSVG } from "botchi";
+import { botchiSVG } from "@terencesun/botchi";
 
 const svg = botchiSVG("alice", { size: 64 });
 // => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="64" …>…</svg>'
@@ -75,7 +75,7 @@ Node、Deno、Bun、边缘运行时都能直接跑，不依赖 DOM。
 ### React
 
 ```jsx
-import { botchiSVG } from "botchi";
+import { botchiSVG } from "@terencesun/botchi";
 
 function Botchi({ seed, size = 64 }) {
   return (
@@ -87,7 +87,7 @@ function Botchi({ seed, size = 64 }) {
 }
 ```
 
-想要动效，可以在入口处 `import "botchi/element"`，然后直接渲染 `<bot-chi seed={seed} size={size} />`。
+想要动效，可以在入口处 `import "@terencesun/botchi/element"`，然后直接渲染 `<bot-chi seed={seed} size={size} />`。
 
 ## API
 
@@ -128,7 +128,7 @@ function Botchi({ seed, size = 64 }) {
 形状目录，用于生成选择器，避免手写 id。
 
 ```js
-import { botchiShapes } from "botchi";
+import { botchiShapes } from "@terencesun/botchi";
 // [{ id, name, type, family, familyName }, …]
 ```
 
@@ -157,10 +157,10 @@ document.querySelector("bot-chi").overrides = { motion: { hop: 4 } };
 
 ### `BotchiElement` 与 `defineBotchi(tagName?)`
 
-从 `botchi/element` 导出，用于手动注册或继承：
+从 `@terencesun/botchi/element` 导出，用于手动注册或继承：
 
 ```js
-import { BotchiElement, defineBotchi } from "botchi/element";
+import { BotchiElement, defineBotchi } from "@terencesun/botchi/element";
 
 defineBotchi("fancy-avatar");
 // customElements.define("other-avatar", BotchiElement);
@@ -262,8 +262,8 @@ pnpm dev          # http://localhost:5173
 
 ## 兼容性
 
-- `botchi/element` 在 ES2020 语法基础上还需要 `customElements`、Shadow DOM 与 CSS 自定义属性：Chrome 80+、Safari 13.1+、Firefox 72+
-- `botchi` 核心不依赖 DOM，可运行在任何支持 ES2020 的环境（`engines` 要求 Node 18+）
+- `@terencesun/botchi/element` 在 ES2020 语法基础上还需要 `customElements`、Shadow DOM 与 CSS 自定义属性：Chrome 80+、Safari 13.1+、Firefox 72+
+- `@terencesun/botchi` 核心不依赖 DOM，可运行在任何支持 ES2020 的环境（`engines` 要求 Node 18+）
 - 静态 SVG 不含脚本，可嵌入邮件与第三方页面
 
 ## 已知边界

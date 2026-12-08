@@ -12,8 +12,8 @@ export default defineConfig({
   },
   resolve: {
     alias: [
-      { find: "botchi/element", replacement: resolveAlias("./src/element.ts") },
-      { find: "botchi", replacement: resolveAlias("./src/index.ts") },
+      { find: "@terencesun/botchi/element", replacement: resolveAlias("./src/element.ts") },
+      { find: "@terencesun/botchi", replacement: resolveAlias("./src/index.ts") },
     ],
   },
   server: {

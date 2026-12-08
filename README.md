@@ -6,9 +6,9 @@
 
 **Any string becomes a deterministic 2D bot avatar.** No uploads, no network calls, no dependencies.
 
-[![npm version](https://img.shields.io/npm/v/botchi.svg)](https://www.npmjs.com/package/botchi)
+[![npm version](https://img.shields.io/npm/v/@terencesun/botchi.svg)](https://www.npmjs.com/package/@terencesun/botchi)
 [![CI](https://github.com/Terencesun/botchi/actions/workflows/ci.yml/badge.svg)](https://github.com/Terencesun/botchi/actions/workflows/ci.yml)
-[![license](https://img.shields.io/npm/l/botchi.svg)](./LICENSE)
+[![license](https://img.shields.io/npm/l/@terencesun/botchi.svg)](./LICENSE)
 
 [Live playground](https://terencesun.github.io/botchi/) · [中文说明](./README.zh-CN.md)
 
@@ -32,9 +32,9 @@
 ## Install
 
 ```bash
-npm install botchi
-# pnpm add botchi
-# yarn add botchi
+npm install @terencesun/botchi
+# pnpm add @terencesun/botchi
+# yarn add @terencesun/botchi
 ```
 
 ## Quick start
@@ -42,7 +42,7 @@ npm install botchi
 ### Animated web component
 
 ```html
-<script type="module" src="https://esm.sh/botchi/element"></script>
+<script type="module" src="https://esm.sh/@terencesun/botchi/element"></script>
 
 <bot-chi seed="alice" size="64"></bot-chi>
 <bot-chi seed="user_1024" size="96"></bot-chi>
@@ -51,7 +51,7 @@ npm install botchi
 Or with a bundler:
 
 ```js
-import "botchi/element";
+import "@terencesun/botchi/element";
 
 const avatar = document.createElement("bot-chi");
 avatar.setAttribute("seed", "alice");
@@ -64,7 +64,7 @@ The element is registered automatically on import. `defineBotchi("my-avatar")` l
 ### Static SVG (SSR, email, `<img>`)
 
 ```js
-import { botchiSVG } from "botchi";
+import { botchiSVG } from "@terencesun/botchi";
 
 const svg = botchiSVG("alice", { size: 64 });
 // => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="64" …>…</svg>'
@@ -75,7 +75,7 @@ Works in Node, Deno, Bun and edge runtimes — no DOM required.
 ### React
 
 ```jsx
-import { botchiSVG } from "botchi";
+import { botchiSVG } from "@terencesun/botchi";
 
 function Botchi({ seed, size = 64 }) {
   return (
@@ -87,7 +87,7 @@ function Botchi({ seed, size = 64 }) {
 }
 ```
 
-Prefer animations in React? Import `botchi/element` once and render `<bot-chi seed={seed} size={size} />`.
+Prefer animations in React? Import `@terencesun/botchi/element` once and render `<bot-chi seed={seed} size={size} />`.
 
 ## API
 
@@ -128,7 +128,7 @@ Returns every parameter derived from the seed. Handy for debug panels, snapshots
 The shape catalog, useful for building pickers without hardcoding ids.
 
 ```js
-import { botchiShapes } from "botchi";
+import { botchiShapes } from "@terencesun/botchi";
 // [{ id, name, type, family, familyName }, …]
 ```
 
@@ -157,10 +157,10 @@ document.querySelector("bot-chi").overrides = { motion: { hop: 4 } };
 
 ### `BotchiElement` and `defineBotchi(tagName?)`
 
-Exported from `botchi/element` for manual registration or subclassing:
+Exported from `@terencesun/botchi/element` for manual registration or subclassing:
 
 ```js
-import { BotchiElement, defineBotchi } from "botchi/element";
+import { BotchiElement, defineBotchi } from "@terencesun/botchi/element";
 
 defineBotchi("fancy-avatar");
 // customElements.define("other-avatar", BotchiElement);
@@ -262,8 +262,8 @@ pnpm dev          # http://localhost:5173
 
 ## Browser support
 
-- `botchi/element` needs `customElements`, Shadow DOM and CSS custom properties on top of ES2020 syntax: Chrome 80+, Safari 13.1+, Firefox 72+
-- `botchi` (core) has no DOM requirements and runs wherever ES2020 does (Node 18+ per `engines`)
+- `@terencesun/botchi/element` needs `customElements`, Shadow DOM and CSS custom properties on top of ES2020 syntax: Chrome 80+, Safari 13.1+, Firefox 72+
+- `@terencesun/botchi` (core) has no DOM requirements and runs wherever ES2020 does (Node 18+ per `engines`)
 - Static SVG contains no scripts, so it can be embedded in emails and third-party pages
 
 ## Known limits

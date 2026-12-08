@@ -1,6 +1,6 @@
-import type { BotchiOverrides, BotchiParams } from "botchi";
-import { botchiParams, botchiShapes, botchiSVG } from "botchi";
-import { defineBotchi } from "botchi/element";
+import type { BotchiOverrides, BotchiParams } from "@terencesun/botchi";
+import { botchiParams, botchiShapes, botchiSVG } from "@terencesun/botchi";
+import { defineBotchi } from "@terencesun/botchi/element";
 
 // 显式注册，避免纯副作用 import 在构建时被 tree-shaking 删除
 defineBotchi();
@@ -677,12 +677,12 @@ function usageSnippet(): string {
   const overridesOption = active ? `, overrides: ${JSON.stringify(overrides)}` : "";
 
   return `<!-- ${t("usageComment")} -->
-<script type="module" src="https://esm.sh/botchi/element"></script>
+<script type="module" src="https://esm.sh/@terencesun/botchi/element"></script>
 
 <bot-chi seed="${seedAttr}" size="64"${overridesAttr}></bot-chi>
 
 <script type="module">
-  import { botchiSVG } from "https://esm.sh/botchi";
+  import { botchiSVG } from "https://esm.sh/@terencesun/botchi";
   const svg = botchiSVG(${JSON.stringify(seed)}, { size: 64${overridesOption} });
 </script>`;
 }
